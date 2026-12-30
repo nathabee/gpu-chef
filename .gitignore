@@ -1,0 +1,75 @@
+# GPU-Chef - ignore everything at repository root by default
+/*
+
+# allways ignore
+*/*.ignore
+
+# Project source and documentation
+!/.gitignore
+!/README.md
+!/scripts/
+!/patches/
+!/docs/
+
+# Keep reference documents local
+/docs/*.pdf
+
+# Local directories - preserve structure only
+!/packages/
+/packages/*
+!/packages/.gitkeep
+
+!/benchmarks/
+/benchmarks/*
+!/benchmarks/.gitkeep
+
+!/logs/
+/logs/*
+!/logs/.gitkeep
+
+!/keys/
+/keys/*
+!/keys/.gitkeep
+
+# USB deployment structure
+!/data/
+/data/*
+!/data/gpuchef/
+/data/gpuchef/*
+!/data/gpuchef/README.md
+!/data/gpuchef/scripts/
+
+!/data/gpuchef/packages/
+/data/gpuchef/packages/*
+!/data/gpuchef/packages/.gitkeep
+
+!/data/gpuchef/logs/
+/data/gpuchef/logs/*
+!/data/gpuchef/logs/.gitkeep
+
+!/data/gpuchef/benchmarks/
+/data/gpuchef/benchmarks/*
+!/data/gpuchef/benchmarks/hdd/
+!/data/gpuchef/benchmarks/ssd/
+
+/data/gpuchef/benchmarks/hdd/*
+!/data/gpuchef/benchmarks/hdd/.gitkeep
+
+/data/gpuchef/benchmarks/ssd/*
+!/data/gpuchef/benchmarks/ssd/.gitkeep
+
+# Additional safety rules
+*.key
+*.pem
+*.p12
+*.pfx
+*.deb
+*.udeb
+*.ko
+*.ko.zst
+*.o
+*.cmd
+*.log
+*.tmp
+*.swp
+*~
