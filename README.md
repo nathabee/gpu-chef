@@ -1,5 +1,22 @@
 # GPU-Chef
 
+![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-E67E22?style=for-the-badge)
+![Linux Kernel](https://img.shields.io/badge/LINUX-KERNEL_7.0-34495E?style=for-the-badge)
+![Nouveau](https://img.shields.io/badge/NOUVEAU-FERMI-76B900?style=for-the-badge)
+
+> [!IMPORTANT]
+> **Work in Progress — Coming Soon**
+>
+> Experimental Linux kernel and GPU optimization project.
+> Currently under active development and hardware validation.
+> First validated public release coming soon.
+
+---
+
+# GPU-Chef
+
+
+
 Linux kernel, Nouveau/Fermi graphics and hardware performance experiments.
 Project repository: https://github.com/nathabee/gpu-chef
 
