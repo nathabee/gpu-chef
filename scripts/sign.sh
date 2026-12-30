@@ -4,7 +4,14 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-BUILD="${1:-build004}"
+if [[ "${1:---check}" == "--check" ]]; then
+    echo "Signing keys and certificates stay in keys/. Existing signed packages are not replaced."
+    echo "Usage: sign.sh build005 (explicit new build ID)"
+    exit 0
+fi
+[[ $# -eq 1 && "$1" =~ ^build[0-9][0-9][0-9]+$ ]] || { echo "Invalid build ID"; exit 2; }
+BUILD="$1"
+[[ "$EUID" -ne 0 ]] || { echo "Run without sudo"; exit 2; }
 
 SOURCE="$PROJECT_ROOT/packages/$BUILD"
 OUTPUT="$PROJECT_ROOT/packages/${BUILD}-signed"
@@ -18,6 +25,8 @@ test -f "$KEY"
 test -f "$CERT"
 test -f "$DER"
 test -d "$SOURCE"
+[[ ! -e "$OUTPUT" ]] || { echo "Refusing to overwrite $OUTPUT"; exit 1; }
+openssl x509 -in "$CERT" -outform DER | cmp -s - "$DER" || { echo "PEM and DER certificates differ"; exit 1; }
 
 # Find kernel image package
 shopt -s nullglob
@@ -106,21 +115,23 @@ fakeroot bash -euo pipefail -c '
 ' _ "$PACKAGE" "$SIGNED" "$WORK" "$KEY" "$CERT" "$KVER"
 
 # Copy unchanged packages
-mkdir -p "$OUTPUT"
+mkdir -p "$WORK/out"
 
-cp -a --update=none "$SOURCE"/*.deb "$OUTPUT/"
+cp -a "$SOURCE"/*.deb "$WORK/out/"
 
 # Replace kernel image package in signed build
-mv "$SIGNED" "$OUTPUT/$FILENAME"
+mv "$SIGNED" "$WORK/out/$FILENAME"
 
 # Include public enrollment certificate only
-cp "$DER" "$OUTPUT/"
+cp "$DER" "$WORK/out/"
 
 # Generate transport checksums
 (
-    cd "$OUTPUT"
+    cd "$WORK/out"
     sha256sum *.deb *.der > SHA256SUMS
 )
 
+bash "$PROJECT_ROOT/scripts/deploy/verify-packages.sh" "$WORK/out"
+mv -T "$WORK/out" "$OUTPUT"
 echo "Signing completed successfully."
 echo "Signed packages: $OUTPUT"

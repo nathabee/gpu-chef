@@ -1,0 +1,22 @@
+From 51512a652ba2030254811cb1a5467cce265b1a5d Mon Sep 17 00:00:00 2001
+From: Nathabee <nathalie.werner.fr@gmail.com>
+Date: Sun, 27 Dec 2026 18:42:52 +0100
+Subject: [PATCH] GPUChef: Set experimental kernel ABI to 999
+
+---
+ debian.hwe-7.0/changelog | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/debian.hwe-7.0/changelog b/debian.hwe-7.0/changelog
+index d8b75bb53..a83db79ba 100644
+--- a/debian.hwe-7.0/changelog
++++ b/debian.hwe-7.0/changelog
+@@ -1,4 +1,4 @@
+-linux-hwe-7.0 (7.0.0-61.61~24.04.1) noble; urgency=medium
++linux-hwe-7.0 (7.0.0-999.61~24.04.1) noble; urgency=medium
+ 
+   * noble/linux-hwe-7.0: 7.0.0-61.61~24.04.1 -proposed tracker (LP: #2193914)
+ 
+-- 
+2.43.0
+
