@@ -114,7 +114,7 @@ capture sata-parameters.txt bash -c '
 capture sata-dynamic-debug.txt bash -o pipefail -c "sudo grep -E 'drivers/ata/(ahci|libahci)\\.c:' /proc/dynamic_debug/control"
 capture cdrom.txt cat /proc/sys/dev/cdrom/info
 
-CERT="$ROOT/packages/build004-signed/gpuchef-boot.cert.der"
+CERT="$ROOT/packages/gpuchef-boot.cert.der"
 if [[ -f "$CERT" ]]; then
     capture gpuchef-certificate.txt openssl x509 -inform DER -in "$CERT" -noout -subject -dates -fingerprint -sha256
     capture gpuchef-mok.txt sudo mokutil --test-key "$CERT"

@@ -16,7 +16,7 @@ PKG="$PROJECT_ROOT/packages/build004-signed"
 KEY="$PROJECT_ROOT/keys/gpuchef-boot.key.pem"
 PEM="$PROJECT_ROOT/keys/gpuchef-boot.cert.pem"
 DER="$PROJECT_ROOT/keys/gpuchef-boot.cert.der"
-DEST="$PROJECT_ROOT/deploy/nouveau/N001"
+DEST="$PROJECT_ROOT/deploy/gpu-chef/nouveau/N001"
 HERE="$PROJECT_ROOT/nouveau/scripts/deploy"
 check_kernel
 [[ "$(git -C "$KERNEL_ROOT" rev-parse HEAD)" == "$BUILD004_COMMIT" ]] || die 'Kernel source not at Build004 reference.'
@@ -103,8 +103,8 @@ KBUILD_SIGN_PIN="$N001_SIGN_PIN" openssl pkey \
     -pubout -outform DER > "$T/key-public.der"
 openssl x509 -in "$PEM" -pubkey -noout | openssl pkey -pubin -outform DER > "$T/cert-public.der"
 cmp "$T/key-public.der" "$T/cert-public.der"
-mkdir -p "$PROJECT_ROOT/deploy/nouveau"
-STAGE="$(mktemp -d "$PROJECT_ROOT/deploy/nouveau/.N001-stage-XXXXXX")"
+mkdir -p "$PROJECT_ROOT/deploy/gpu-chef/nouveau"
+STAGE="$(mktemp -d "$PROJECT_ROOT/deploy/gpu-chef/nouveau/.N001-stage-XXXXXX")"
 trap 'rm -rf -- "$T" "$STAGE"' EXIT
 mkdir -p "$STAGE/modules/stock" "$STAGE/reference" "$STAGE/scripts"
 cp "$DER" "$STAGE/gpuchef-boot.cert.der"

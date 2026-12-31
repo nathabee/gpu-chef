@@ -6,8 +6,7 @@ Stand: 30.12.2026. Nur der Ziel-Laptop erhält den experimentellen Kernel.
 
 Auf dem Entwicklungs-PC `./scripts/deploy.sh --create build004` oder mit einer
 neuen, vollständig signierten Build-ID ausführen. Kopiere den Ordner
-`deploy/gpuchef/` auf den USB-Stick. Der Leaf-Ordner heißt bewusst weiter
-gpuchef, damit die vorhandenen Laptop-Pfade kompatibel bleiben.
+`deploy/gpu-chef/` auf den USB-Stick. Der Ordner heißt gpu-chef und wird auf dem Laptop unter ~/gpu-chef/ verwendet.
 
 Wenn auf dem Laptop bereits ~/gpuchef mit historischen Benchmarks liegt,
 keinen vorhandenen Ordner blind überschreiben. Kopiere das neue Deployment

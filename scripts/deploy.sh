@@ -8,7 +8,7 @@ BUILD="${2:-build004}"
 [[ $# -le 2 ]] || die 'Too many arguments.'
 build_id "$BUILD"
 SRC="$PROJECT_ROOT/packages/$BUILD-signed"
-DEST="$PROJECT_ROOT/deploy/gpuchef"
+DEST="$PROJECT_ROOT/deploy/gpu-chef"
 bash "$PROJECT_ROOT/scripts/deploy/verify-packages.sh" "$SRC"
 shopt -s nullglob
 IMAGES=("$SRC"/linux-image-unsigned-*-generic_*.deb)
@@ -25,26 +25,26 @@ echo "Kernel release: $REL"
 mkdir -p "$PROJECT_ROOT/deploy"
 T="$(mktemp -d "$PROJECT_ROOT/deploy/.stage-XXXXXX")"
 trap 'rm -rf -- "$T"' EXIT
-mkdir -p "$T/gpuchef"/{packages,scripts,docs,logs,benchmarks/hdd,benchmarks/ssd}
-cp -p "$SRC"/*.deb "$SRC"/*.der "$SRC/SHA256SUMS" "$T/gpuchef/packages/"
+mkdir -p "$T/gpu-chef"/{packages,scripts,docs,logs,benchmarks/hdd,benchmarks/ssd}
+cp -p "$SRC"/*.deb "$SRC"/*.der "$SRC/SHA256SUMS" "$T/gpu-chef/packages/"
 # Only top-level reviewed Markdown docs and laptop scripts; never keys, raw logs or source trees.
 for f in "$PROJECT_ROOT/scripts/deploy/"*.sh; do
     [[ -f "$f" && ! -L "$f" ]] || die "Unsafe script: $f"
-    install -m 755 "$f" "$T/gpuchef/scripts/"
+    install -m 755 "$f" "$T/gpu-chef/scripts/"
 done
 for f in "$PROJECT_ROOT/docs/"*.md; do
     [[ -f "$f" && ! -L "$f" ]] || die "Unsafe document: $f"
-    cp -p "$f" "$T/gpuchef/docs/"
+    cp -p "$f" "$T/gpu-chef/docs/"
 done
-cp "$PROJECT_ROOT/docs/LAPTOP.md" "$T/gpuchef/README.md"
-printf '%s\n' "$BUILD" > "$T/gpuchef/BUILD-ID"
-bash "$T/gpuchef/scripts/verify-packages.sh"
+cp "$PROJECT_ROOT/docs/LAPTOP.md" "$T/gpu-chef/README.md"
+printf '%s\n' "$BUILD" > "$T/gpu-chef/BUILD-ID"
+bash "$T/gpu-chef/scripts/verify-packages.sh"
 if [[ -e "$DEST" || -L "$DEST" ]]; then
     [[ -d "$DEST" && ! -L "$DEST" ]] || die 'Existing deployment path is not a normal directory.'
     mkdir -p "$PROJECT_ROOT/deploy/archive"
     BACKUP="$(mktemp -d "$PROJECT_ROOT/deploy/archive/gpuchef-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
-    mv -T "$DEST" "$BACKUP/gpuchef"
-    echo "Previous deployment preserved at $BACKUP/gpuchef"
+    mv -T "$DEST" "$BACKUP/gpu-chef"
+    echo "Previous deployment preserved at $BACKUP/gpu-chef"
 fi
-mv -T "$T/gpuchef" "$DEST"
-echo "USB-ready folder: $DEST (copy the whole gpuchef directory manually)"
+mv -T "$T/gpu-chef" "$DEST"
+echo "USB-ready folder: $DEST (copy the whole gpu-chef directory manually)"

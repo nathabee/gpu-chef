@@ -48,13 +48,13 @@ gpu-chef/
 ├── logs/                          # Lokal
 ├── benchmarks/                    # Lokal: Rohdaten
 └── deploy/
-    ├── gpuchef/                   # USB-Ordner, automatisch erzeugt
+    ├── gpu-chef/                   # USB-Ordner, automatisch erzeugt
     └── archive/                   # Ältere lokale Deployments
 ```
 
 Die bestehenden Kernel-Verzeichnisse werden nicht umbenannt oder gelöscht.
 Das frühere lokale `data/` darf während der Umstellung bestehen bleiben;
-neue Auslieferungen werden unter `deploy/gpuchef/` erzeugt. Die tatsächliche
+neue Auslieferungen werden unter `deploy/gpu-chef/` erzeugt. Die tatsächliche
 Skriptstruktur im gelieferten Archiv verwendet bereits `scripts/deploy/`,
 nicht `scripts/laptop/`. Nur die Kopien auf dem USB-Stick heißen `scripts/`.
 
@@ -223,7 +223,7 @@ Keine Abschaltung von Secure Boot.
 ```bash
 ./scripts/deploy.sh --check build004
 ./scripts/deploy.sh --create build004
-tree -L 3 deploy/gpuchef
+tree -L 3 deploy/gpu-chef
 ```
 
 Es entsteht ein USB-fertiger Ordner mit allen signierten Paketen aus der
@@ -234,7 +234,7 @@ Hersteller-PDFs und keine Rohlogs werden kopiert.
 
 Eine frühere Auslieferung wird nicht überschrieben; sie wird unter
 deploy/archive/ gesichert. Der USB-Stick wird weder automatisch gemountet
-noch formatiert oder beschrieben. Kopiere ausschließlich deploy/gpuchef
+noch formatiert oder beschrieben. Kopiere ausschließlich deploy/gpu-chef
 auf den USB-Stick. Fortsetzung: [LAPTOP.md](LAPTOP.md).
 
 ## 8. Nouveau / Fermi Workflow

@@ -100,6 +100,6 @@ gpu-chef/
 │   └── work/
 │
 └── deploy/                        # Gemeinsame Auslieferungen
-    ├── gpuchef/                   # Vollständiges Kernel-Deployment
+    ├── gpu-chef/                   # Vollständiges Kernel-Deployment
     └── nouveau/
         └── N001/                  # Nouveau-Modul-Deployment

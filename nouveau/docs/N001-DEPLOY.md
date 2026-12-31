@@ -38,7 +38,7 @@ publiziert. Die tatsächliche Vertrauensentscheidung beim Laden trifft der Zielk
 Ergebnis:
 
 ```text
-deploy/nouveau/N001/
+deploy/gpu-chef/nouveau/N001/
 ├── modules/stock/nouveau.ko
 ├── gpuchef-boot.cert.der
 ├── reference/
@@ -56,11 +56,11 @@ bleiben vollständig unverändert.
 ## 2. HP-Laptop: zuerst nur prüfen
 
 Den Ordner vom USB-Stick in einen neuen lokalen Ordner, z.B.
-`~/gpuchef/nouveau-deploy/N001`, kopieren. Nicht die historischen Benchmarks
+`~/gpu-chef/nouveau/N001`, kopieren. Nicht die historischen Benchmarks
 oder vorhandene Deployment-Verzeichnisse überschreiben. Dann:
 
 ```bash
-cd ~/gpuchef/nouveau-deploy/N001
+cd ~/gpu-chef/nouveau/N001
 sha256sum --strict -c SHA256SUMS
 bash scripts/select.sh --status
 sudo bash scripts/select.sh --check stock
