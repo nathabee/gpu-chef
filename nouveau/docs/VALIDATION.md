@@ -38,18 +38,22 @@ long-duration stability matrix has not yet been reported for N001.
 
 ### Performance reference
 
-glmark2 2023.01, off-screen, 1280 × 720, SSD, NVIDIA PRIME offloading.
+glmark2 2023.01, 1280 × 720, SSD, NVIDIA PRIME offloading.
+The original scores below were reported using off-screen rendering; N001
+and N002 logs explicitly report windowed rendering. The exact mode of the
+N003-Fermi-Core full run should be confirmed from its saved log. Do not
+interpret scores across different modes as a controlled comparison.
 
 | Driver | Reported complete benchmark scores |
 |---|---|
 | Original, gpu-manager masked | 402, 409, 393 (mean 401.3) |
-| N001, gpu-manager masked | 387 (one run) |
-| N002, gpu-manager masked | 386 (one run; -3.8% vs original mean) |
-| N003-Fermi-Core, gpu-manager masked | 398 (one run; -0.8% vs original mean) |
+| N001, gpu-manager masked | 387 (one run; windowed) |
+| N002, gpu-manager masked | 386 (one run; windowed) |
+| N003-Fermi-Core, gpu-manager masked | 398 (one run; rendering mode not confirmed here) |
 
-Neither experimental driver demonstrated a performance gain with its default
-settings. Single-run differences do not establish a regression or gain;
-repeated, matched-condition runs are needed.
+No controlled evidence of a default-settings performance gain has been
+established. Single-run differences and mixed rendering modes do not
+establish a regression or gain; repeated, matched-condition runs are needed.
 
 Use the existing shared [benchmark and validation infrastructure](../../docs/VALIDATION.md).
 For the corresponding laptop benchmark command, from `~/gpu-chef`:
@@ -118,6 +122,16 @@ boot and render on the laptop. N001 rollback was previously demonstrated;
 full stability and rollback qualification for the experimental variants is
 still pending.
 
+## N004 — maintained GPU-Chef diagnostics
+
+The initial N004 and later calibration revision were compiled, checked against
+the same 670 imported symbol CRCs, signed and booted under Secure Boot.
+Details and the active revision's identity are recorded in
+[N004 diagnostics](N004-DIAGNOSTICS.md); observations are in
+[GF117 thermal and VBIOS findings](GF117-THERMAL.md).
+No thermal calibration, PWM voltage-control or reclocking correction is
+qualified by these tests.
+
 ## Known existing issues
 
 The following were reported with the original driver as well as N001:
@@ -162,6 +176,8 @@ kernel release, test configuration and observed errors. If temperature
 or voltage behavior cannot be assessed, do not approve clock-changing
 experiments.
 
-The next development task is [N004 thermal diagnostics](N004-DIAGNOSTICS.md).
+The current research priority is the
+[original NVIDIA reference investigation](NVIDIA-REFERENCE.md), as tracked
+in the [project roadmap](../../docs/TODO.md).
 Return to the original driver after comparison. No experimental variant has
 yet passed the hardware release criteria.

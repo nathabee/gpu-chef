@@ -94,25 +94,16 @@ alone is not evidence that the sensor is valid or safe for reclocking.
 If logging is absent, investigate whether the corresponding initialization
 or hwmon visibility callback ran (including registration failure).
 
-## Analysis TODO
+## Continuing development
 
-- [x] Compile, sign and boot N001; restore original.
-- [x] Compile, sign, boot and benchmark both external comparison variants.
-- [x] Identify the thermal register, fuse gate and hwmon visibility checks.
-- [x] Apply and compile the local diagnostic patch against Build 004.
-- [x] Verify the module ABI (670 matched imports).
-- [x] Sign/deploy the initial N004 through the shared selector.
-- [x] Collect initial fuse state and hwmon visibility evidence, before and after BIOS setup defaults.
-- [x] Compile, sign, boot and collect the calibration extension logs from the same N004 patch.
-- [x] Review the existing thermal source and trace the upstream fuse-gate history.
-- [x] Inspect registered hwmon/I2C topology and saved board VBIOS offline; see [VBIOS findings](GF117-THERMAL.md#vbios-and-board-topology-offline-2027-01-01).
-- [ ] Review exact Build 004 GF117 voltage and GF100 clock implementations against the VBIOS PWM indication and populated P-states; no voltage or clock modification.
-- [ ] Verify sensor validity, calibration and runtime PM; identify the correct temperature path.
-- [ ] Record current core, shader and memory clocks using a verified read-only
-      path; VBIOS P-state table values have been decoded offline.
-- [ ] Trace existing PRIVRING faults and GF117 PMU mapping/firmware requirements.
-- [ ] Review controlled GPU state transitions only after reliable thermal,
-      clock and voltage evidence; keep DDR3 reclocking a separate task.
+The initial and calibration-extension results are documented in
+[GF117 thermal and VBIOS findings](GF117-THERMAL.md). The next independent
+comparison is the [original NVIDIA reference](NVIDIA-REFERENCE.md).
+The [project roadmap](../../docs/TODO.md#3-gf117-telemetry-and-power-management)
+is the authoritative outstanding-task list, and
+[validation](VALIDATION.md#research-and-release-criteria) defines the
+release gates.
 
-The remaining release gates are maintained in
-[validation](VALIDATION.md#research-and-release-criteria).
+Maintain the existing N004 patch and its Git history. Do not bypass the
+thermal gate or change voltage/clock behavior solely to make diagnostic
+values appear plausible.

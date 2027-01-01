@@ -204,8 +204,7 @@ reference has yet been obtained.
 The performance table at 0x91e5 (v0x40) contains two populated P-state IDs,
 0x07 and 0x0f, plus two unused 0xff entries. The table frequencies below
 use the upstream GF100 clock-domain mapping (GPC domain index 3, memory
-index 5, GPC/core display divisor 2). The exact local clock implementation
-still needs review.
+index 5, GPC/core display divisor 2). The local clock constructor review is recorded below.
 
 | VBIOS P-state | GPC domain | Core display convention | Memory domain | Voltage-map ID |
 | --- | ---: | ---: | ---: | --- |
@@ -229,10 +228,51 @@ has a distinct PWM path, but its hardware registers must not be assumed
 compatible with GF117. These upstream references are not a substitute
 for checking the exact Build 004 source.
 
-The next step is purely source review of the local GF117 voltage backend,
-generic voltage constructor/lookup, and GF100 clock constructor. Determine
-whether the local backend understands the decoded board voltage scheme.
-This is a separate hypothesis from the unresolved thermal fuse result.
+### Exact Build 004 voltage and clock review (2027-01-01)
+
+The reported local source confirms that `volt/gf117.c` supplies discrete
+GPIO VID callbacks, `volt/base.c` handles PWM table limits separately from
+VID entries, and `volt/gpio.c` can only read VID lines present in the VID
+mask. The PWM table does not supply a discrete VID lookup here. This explains
+why the existing backend cannot identify a voltage for the board; it does
+not imply zero physical voltage. In `clk/gf100.c`, the constructor passes
+false for `allow_reclock`.
+
+A one-time boot with `nouveau.debug=volt=debug` produced:
+
+```text
+volt: min: 900000uv max: 1150000uv
+volt: speedo 69e
+volt: current voltage unknown
+```
+
+These bounds are parsed limits, not measurements or permission to apply
+either value. The nonzero speedo read shows that an existing fuse access can
+return a nonzero value on this GPU; it cannot establish the validity of the
+other thermal fuse offsets.
+
+The VBIOS GPIO entry at ROM offset 0x8a87 contains
+`0b 81 5c 80 4f`. It specifies line 11, function 0x81 and selector
+0x5c with the PWM flag set. The
+[NVIDIA DCB 4.x specification](https://nvidia.github.io/open-gpu-doc/DCB/DCB-4.x-Specification.html)
+identifies the function as PWM serial VID voltage control. The local GK104
+backend selects a PWM implementation when both the BIOS voltage type and
+GPIO mapping agree, but its register pair 0x20340/0x20344 must not be assumed
+usable on GF117. The
+[pinned Envytools PTHERM definition](https://github.com/envytools/envytools/blob/f102b82381f3f11cee113d16374c87091db039d9/rnndb/pm/ptherm.xml)
+describes that PWM_VID register area from GK104 onward.
+
+The local GF119 PWM GPIO-routing code suggests another candidate register
+area (0x00e114/0x00e118). These address literals also occur in apparent
+initialization instructions in the saved VBIOS. This is not proof of
+script execution or register accessibility on GF117. In the N002 boot
+snapshot both addresses were reported as unavailable; source inspection of
+the external instrumentation showed that such a result follows a detected
+bus fault and acknowledgment of its status. It is not a reading of zero.
+
+Do not copy the probe or the GK104 PWM setter, suppress errors, or attempt
+more blind register reads. The next step is the independent
+[original NVIDIA reference investigation](NVIDIA-REFERENCE.md).
 No voltage measurement, voltage change, PWM modification, P-state request
 or thermal override was performed or is authorized by these findings.
 

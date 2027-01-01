@@ -1,27 +1,51 @@
-# Validierungsstatus 0.2.0
+# GPU-Chef — Shared infrastructure validation
 
-Erstellung und Prüfung mit den vom Nutzer am 30.12.2026 bereitgestellten
-Originalskripten; keine Verbindung zu seinem lokalen Entwicklungs-PC.
+[Project overview](../README.md) | [Roadmap](TODO.md)
 
-Erfolgreich geprüft:
-- bash -n für alle Shell-Skripte.
-- prepare.sh --check und build.sh --check mit einem künstlichen lokalen Git-Kernel-Repository.
-- Der Schutz vor einer Vorbereitung mit vorhandenen debian/build-Artefakten.
-- clean.sh löscht das Build-Verzeichnis nicht.
-- test.sh und deploy.sh --check mit künstlichen, nur für den Test erzeugten DEB-Paketen.
-- deploy.sh --create erzeugt die USB-Ordnerstruktur und executable Laptop-Skripte.
-- Zweites Deployment bewahrt das vorherige Deployment und dessen Logs im Archiv auf.
-- Manipulierte Datei wird durch die SHA256-Prüfung abgelehnt.
-- Root-.gitignore ignoriert beispielhafte Schlüssel, Kernelquellen,
-  generierte Pakete sowie lokale data-/deploy-/Nouveau-Upstream-Verzeichnisse.
+## Initial workflow verification (30 December 2026)
 
-Nicht überprüft: Zugriff auf den historischen Launchpad-Ref, echter
-Build004-Capture, vollständiger Linux-Kernelbuild, Ubuntu-Paket-Repack,
-tatsächliche sbsign-Operation, Secure-Boot/MOK-Installationsvorgang,
-Hardwaretests und separate Nouveau-Modulkompilierung. Kein binäres
-Testpaket, Zertifikat oder Schlüssel ist in diesem Update enthalten.
+This section preserves the original 0.2.0 script-validation record. The
+checks were performed with the project scripts supplied at that time,
+using synthetic fixtures rather than access to the development PC.
 
-Das Update übernimmt die vier zuvor vorhandenen Laptop-Analyse-Skripte
-unverändert. Der Build- und Signier-Kern aus den ursprünglichen Skripten
-wurde erhalten und durch Prüfungen/Ausgabeordner ergänzt. Vor einer
-realen Build-/Installationsaktion ist die jeweilige Prüffunktion auszuführen.
+Successfully checked:
+
+- Shell syntax with `bash -n`.
+- `prepare.sh --check` and `build.sh --check` against a synthetic
+  local kernel repository.
+- Protection against preparation with existing `debian/build` artifacts.
+- The clean script does not delete the build directory.
+- `test.sh` and `deploy.sh --check` with synthetic DEB packages.
+- `deploy.sh --create` builds the USB folder structure and executable
+  laptop scripts.
+- A second deployment retains the previous deployment and logs in an archive.
+- SHA-256 verification rejects a modified file.
+- Root ignore policy excludes example keys, kernel sources, generated
+  packages and local data, deployment and Nouveau upstream directories.
+
+The initial checks did not verify the actual historical Launchpad ref,
+real Build 004 capture, full kernel compilation, Ubuntu package repacking,
+real signing, Secure Boot/MOK enrollment, hardware tests or independent module
+compilation. No binary test package, certificate or key was included in
+that initial update.
+
+The four original laptop analysis scripts were retained; the original build
+and signing logic was preserved while adding validation and output paths.
+Use check mode before real build or installation actions.
+
+## Subsequent evidence
+
+The initial limitations above are historical, not a statement that no real
+tests have since been performed.
+
+- [Nouveau validation](../nouveau/docs/VALIDATION.md) records real independent
+  module builds, boot and rollback evidence plus reported benchmark scores.
+- [N004 diagnostics](../nouveau/docs/N004-DIAGNOSTICS.md) records signed
+  diagnostic module deployments.
+- [Shared hardware diagnostics](HARDWARE-DIAGNOSTICS.md) documents the
+  capture tool and its synthetic tests.
+- [Hardware initialization investigation](HARDWARE-INITIALIZATION.md)
+  records the platform evidence and firmware control experiment.
+
+The [roadmap](TODO.md) tracks remaining qualification work. No experimental
+driver has been qualified for unrestricted hardware use.

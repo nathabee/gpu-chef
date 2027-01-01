@@ -56,7 +56,21 @@ The board has a main SATA connection and a physically identified Slimline SATA c
 | PCI config SCLKGC (0x94, 32-bit) | 0x0e000183 |
 | PCI config SCLKGC2 (0x98, 32-bit) | 0x21dc0220 |
 
-The behavior was observed on kernels 6.8.0-163, 7.0.0-56 and Build 004. No manual AHCI register changes, BIOS update or documented BIOS defaults reset have been performed.
+The behavior was observed on kernels 6.8.0-163, 7.0.0-56 and Build 004. No manual AHCI register changes or BIOS update have been performed. A BIOS setup-defaults experiment was subsequently completed; see below.
+
+### BIOS setup-defaults control experiment (2027-01-01)
+
+The laptop booted the same Build 004 and N004 diagnostic module after
+restoring BIOS setup defaults. Secure Boot remained enabled. The shared
+hardware diagnostic snapshots reported the same PCS value (0x8101) and
+effective AHCI port map (0x1); the GF117 fuse gate was also unchanged.
+This did not resolve either observed issue. Variable ACPI hashes,
+temperatures and journal counts do not establish a common cause.
+
+Use the [shared diagnostics](HARDWARE-DIAGNOSTICS.md) for capture procedures
+and the [GF117 thermal report](../nouveau/docs/GF117-THERMAL.md) for GPU
+measurements. The experiment is a completed control, not a reason to repeat
+BIOS resets.
 
 ### 3.1 Where is the second port?
 
@@ -82,7 +96,7 @@ The chipset-specific MAP/PCS/SCLKGC/SCLKGC2 interpretation must use the exact co
 | Possibility | Evidence / next discriminator |
 | --- | --- |
 | Original OEM port policy, board routing or hardware limitation | Confirm controller identity, physical traces/board documentation and a working identical platform |
-| Changed or stale firmware settings | Compare a documented setup-defaults experiment with otherwise identical baseline conditions |
+| Changed or stale firmware settings | Completed setup-defaults comparison did not change the observed SATA port map; investigate other causes |
 | Firmware initialization bug or power-management interaction | Compare early CAP/PI/PCI state, boot modes and existing ACPI/EC evidence |
 | Linux driver quirk or incorrect register interpretation | Compare initial hardware read with effective driver state and historical code |
 | Failed optical drive or physical link | Test a known-good compatible device separately after establishing port exposure |
@@ -95,11 +109,16 @@ The unexpected SATA map and GF117 fuse readout are not indicators of compromise 
 
 ## 5. Controlled investigation sequence
 
+The setup-defaults experiment in steps 6--8 has already been completed.
+Use the [project roadmap](TODO.md#4-sata2-ahci-and-platform-firmware) for
+remaining work. A separate [reference Linux environment](REFERENCE-SYSTEM.md)
+is planned independently of SATA2.
+
 1. Preserve the current stable kernel, original Nouveau module, signed packages, logs and a verified boot fallback. Record date, exact hardware and connected devices.
 2. Collect current firmware version, all relevant BIOS setup options (photographs if necessary), UEFI boot mode/order, Secure Boot status, existing MOK trust and ACPI tables. Preserve sensitive inventory locally; review before publishing.
 3. Record SATA initial/effective map and PCI config registers; capture the same GF117 diagnostic measurements before any firmware intervention. Record the active module and GPU runtime-power state.
 4. Repeat measurements on a normal reboot and separately on a full shutdown/startup under the same conditions. Do not infer a complete EC power reset from a normal restart.
-5. Inspect historical drivers (approximately 2014–2018) and OEM documentation. Use an isolated, trusted live system only if useful and bootable with Secure Boot; avoid persistent changes to the installed system or disks. Retain the same hardware configuration. Do not use an unsupported legacy system for regular online activity.
+5. Inspect historical drivers (approximately 2014–2018) and OEM documentation. Use an isolated, trusted live system only if useful and bootable with Secure Boot; protect the existing installed system. A separately approved reference root may be installed according to the linked reference-system plan. Retain the same hardware configuration. Do not use an unsupported legacy system for regular online activity.
 6. If the owner approves and the recovery path has been verified, restore only BIOS setup defaults using the OEM setup interface. First confirm how to restore the previous boot and Secure Boot settings if defaults change them. Do not clear keys or flash firmware. Make this the only variable changed.
 7. Boot the same Build 004 and diagnostic module. Recheck Secure Boot/MOK, kernel identity, device mapping, GPU rendering, thermal readings and boot/shutdown behavior. Restore the previous setup if the reference system is degraded.
 8. Compare results and decide which subsystem needs further research. A port-map change supports a firmware/state dependency but does not establish a common GPU cause or malicious modification. Unchanged values cannot exclude every firmware issue.
@@ -149,7 +168,7 @@ Review logs before publishing: boot entries, command line and platform inventory
 
 - General development: SATA/AHCI, BIOS, EC, ACPI, shared kernel and deployment.
 - Nouveau development: GF117 thermal diagnostics, clocks, PMU, voltage and GPU/VRAM reclocking. See the [Nouveau overview](../nouveau/README.md).
-- Maintain one shared kernel; use reproducible isolated Nouveau module builds and separately tracked patches.
+- Maintain one shared GPU-Chef kernel; use reproducible isolated Nouveau module builds and separately tracked patches. The separate historical Linux reference does not create another maintained GPU-Chef kernel.
 - No new high-power GPU state until the thermal measurement and operating limits are appropriately validated.
 - Record negative results and unexpected values without forcing the anticipated result.
 

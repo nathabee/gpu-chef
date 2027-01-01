@@ -20,17 +20,19 @@ kernel or maintaining a second complete kernel build.
 The [shared development guide](../docs/DEVELOPMENT.md) defines the kernel
 source, configuration, ABI, signing infrastructure and package workflow.
 
-## Research objectives
+## Research direction
 
-- Measure actual GPU and VRAM clocks, VBIOS performance states and temperature.
-- Investigate GF117 PMU/PDAEMON initialization and compatible firmware.
-- Evaluate GPU core/shader reclocking before DDR3 memory reclocking.
-- Investigate power management using validated clock, voltage and thermal limits.
-- Measure performance and stability against the unchanged reference.
+The [project roadmap](../docs/TODO.md) defines the research priorities,
+dependencies and acceptance criteria. The immediate focus is the
+[original NVIDIA reference driver](docs/NVIDIA-REFERENCE.md), which provides
+an independent way to investigate the board's thermal, voltage, PMU and
+clock behavior. Its operation has not yet been verified on the laptop.
 
-A missing PMU assignment in the reference driver is a research question, not
-proof that the hardware cannot support a PMU. See the [validation and research
-plan](docs/VALIDATION.md) for the evidence and release criteria.
+The detailed hardware evidence is maintained in
+[GF117 thermal and VBIOS research](docs/GF117-THERMAL.md).
+Keep the existing N004 development variant and use Git revisions for
+targeted changes. Do not start new module variants for every diagnostic
+experiment.
 
 ## Driver variants
 
@@ -44,7 +46,7 @@ Status as of 1 January 2027, based on the reported development and laptop tests.
 | N003 | [Twilight0/nouveau-dkms](https://github.com/Twilight0/nouveau-dkms), full native series | Preparation stopped at patch 0036 |
 | N003-Fermi | Twilight0 Fermi-oriented upstream profile | Preparation stopped at patch 0041 |
 | N003-Fermi-Core | Reduced Fermi comparison profile | Signed; boot and benchmark completed |
-| N004 | GPU-Chef's own GF117 diagnostic patch | Compiled; ABI checks passed; signed deployment and hardware test pending |
+| N004 | GPU-Chef's own GF117 diagnostic patch | Compiled, signed and boot-tested under Secure Boot; calibration diagnostics collected; full qualification pending |
 
 These are alternative builds of the same kernel module, not independent
 kernels. For exact variant names, commands, local workspace IDs and
@@ -60,12 +62,12 @@ selection and provenance are documented in the
 | `nouveau/scripts/` | Tracked preparation, build and deployment tools |
 | `nouveau/tests/` | Tracked regression tests |
 | `nouveau/docs/` | Technical documentation |
-| `nouveau/upstream/` | Local upstream Git repositories |
+| `nouveau/upstream/` | Local upstream Git repositories and original NVIDIA reference archive |
 | `nouveau/work/` | Local isolated source trees, headers, modules and reports |
 | `nouveau/build/` | Reserved local build output area |
 | [`patches/nouveau/`](../patches/nouveau/README.md) | Reviewed GPU-Chef source deltas |
 
-Upstream repositories and generated workspaces are excluded from project Git.
+Upstream repositories, proprietary reference binaries and generated workspaces are excluded from project Git.
 The current module builder writes its output to the variant workspace under
 `work/`, not to `build/`.
 
@@ -78,13 +80,16 @@ The current module builder writes its output to the variant workspace under
 | [N002 Build 004 port](docs/N002-BUILD004-PORT.md) | Clock patch compatibility changes |
 | [Fermi profile evolution](docs/N002-N003-FERMI-UPDATE.md) | Full Fermi profile selection and its conflict |
 | [N003-Fermi-Core](docs/N003-FERMI-CORE.md) | Reduced profile rationale and scope |
-| [N004 thermal diagnostics](docs/N004-DIAGNOSTICS.md) | First own GF117 patch and analysis checklist |
+| [N004 thermal diagnostics](docs/N004-DIAGNOSTICS.md) | Maintained local GF117 diagnostic patch |
+| [GF117 thermal and VBIOS research](docs/GF117-THERMAL.md) | Measured thermal evidence, VBIOS tables and voltage-path analysis |
+| [NVIDIA reference analysis](docs/NVIDIA-REFERENCE.md) | Original driver acquisition, offline inspection and runtime comparison plan |
 | [N001 deployment and rollback](docs/N001-DEPLOY.md) | Original stock-only procedure and emergency recovery |
-| [Shared driver selector](docs/SELECTOR.md) | Packaging the existing three modules and controlled comparison |
+| [Shared driver selector](docs/SELECTOR.md) | Packaging the existing module builds and controlled comparison |
 | [Validation and research plan](docs/VALIDATION.md) | Test evidence, known issues and outstanding work |
 | [Shared patch workflow](../docs/PATCH-WORKFLOW.md) | Export and integrate reviewed source changes |
 
 Start with the build guide on a development computer. The original
 packaged driver and N001 have passed the previous boot/rollback test.
-The shared selector has enabled the N002 and N003-Fermi-Core comparison.
+The shared selector has enabled the N002 and N003-Fermi-Core comparison
+and deployment of the maintained N004 variant.
 See [validation](docs/VALIDATION.md) for scores and outstanding qualification.
