@@ -54,13 +54,17 @@ The first build completed in approximately 3 min 4 s on the development
 computer. All 670 imported symbol CRCs matched Build 004, with no added or
 removed imports and unchanged aliases and dependencies. That build booted
 with Secure Boot enabled and exposed the original fuse-gated temperature
-failure. The extended calibration logging has not yet been built or tested
-on the laptop. The build tooling checked the initial patch against the
+failure. The calibration extension also compiled in approximately 3 min 3 s, with
+all 670 imported symbol CRCs matching Build 004 and unchanged imports,
+aliases and dependencies. It was signed, deployed and boot-tested under
+Secure Boot with srcversion `231DB93F0B3E5E6D57A8676`. The resulting
+calibration observations and unresolved interpretation are in the
+[thermal research](GF117-THERMAL.md#n004-calibration-extension-hardware-results). The build tooling checked the initial patch against the
 exact Build 004 commit before compilation.
 Follow [N004 in the build guide](BUILD.md#n004--gpu-chef-thermal-diagnostics).
 Do not use a forced apply if the expected source differs.
 
-The [shared selector](SELECTOR.md) now supports this verified build. It
+The [shared selector](SELECTOR.md) supports the N004 variant. It
 checks the actual srcversion, the exact 670-import set and the source tree
 against the local patch before packaging.
 Do not install an unsigned module or bypass signature checking.
@@ -99,7 +103,9 @@ or hwmon visibility callback ran (including registration failure).
 - [x] Verify the module ABI (670 matched imports).
 - [x] Sign/deploy the initial N004 through the shared selector.
 - [x] Collect initial fuse state and hwmon visibility evidence, before and after BIOS setup defaults.
-- [ ] Compile and validate the calibration extension to the same patch.
+- [x] Compile, sign, boot and collect the calibration extension logs from the same N004 patch.
+- [x] Review the existing thermal source and trace the upstream fuse-gate history.
+- [ ] Inspect existing hwmon/I2C topology and, if available, saved VBIOS data offline; see [thermal research](GF117-THERMAL.md#4-calibration-investigation-in-the-maintained-n004-patch).
 - [ ] Verify sensor validity, calibration and runtime PM; identify the correct temperature path.
 - [ ] Enable existing clock debug logging in a controlled diagnostic boot;
       record VBIOS P-states and current core, shader and memory clocks.

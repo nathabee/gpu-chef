@@ -1,6 +1,6 @@
 # GPU-Chef — GF117 thermal sensor research
 
-**Status:** N004 initial hardware measurements and BIOS setup-defaults comparison, 2027-01-01; calibration extension pending hardware validation.
+**Status:** N004 calibration extension boot-tested, 2027-01-01; sensor validity unresolved.
 
 [Overview](../README.md) | [N004 implementation](N004-DIAGNOSTICS.md) | [Validation](VALIDATION.md) | [Shared hardware and firmware investigation](../../docs/HARDWARE-INITIALIZATION.md)
 
@@ -66,7 +66,22 @@ The pinned source chooses `gf119_therm_new` and `gf100_fuse_new` for the GF117 d
 
 `g84_temp_get()` accepts the internal temperature register only when `nvkm_fuse_read(device->fuse, 0x1a8) == 1`. The same condition controls the standard sensor setup in `g84_sensor_setup()`.
 
-The local Ubuntu source history stops at its grafted upstream commit; it does not identify the original introduction or rationale of this gate. A nonzero raw temperature register does not demonstrate that the gate is wrong.
+The local Ubuntu history is shallow. The upstream history resolves the origin of the gate:
+
+- [2014 sensor setup correction](https://github.com/torvalds/linux/commit/c5b4865e20d47b7ebc1ad78602b744e0b4307224): a calibrated NV92 sensor could be forced to report zero by default software settings. The correction was explicitly conditional on a valid calibration fuse.
+- [2014 validity gate](https://github.com/torvalds/linux/commit/3a405258b2baa71e8f042f0b55392d40e3f99f3e): Martin Peres introduced the exact fuse-equals-one test to prevent exposure of non-calibrated internal readings, merged for Linux 3.18. It intentionally replaced the unconditional register read. The commit does not establish whether the GF117 offset is correct.
+- [2019 GF117 speedo correction](https://github.com/torvalds/linux/commit/fc782242749fa4235592854fafe1a1297583c1fb): Ilia Mirkin corrected the GF117-specific speedo fuse offset to 0x3a8, using the existing Fermi fuse-read mechanism. This correction is already represented by the GF117 device table's `gf117_volt_new` selection. It is precedent for a chip-specific offset difference, not evidence that the thermal offsets are wrong.
+
+The current N004 source binds `device->pri` to the device's BAR0 resource in
+`nvkm/engine/device/base.c`; `nvkm_rd32` accesses that mapping in
+`include/nvkm/core/device.h`. The PTHERM reads therefore originate in the
+NVIDIA device's register aperture, not the Intel GPU or CPU. This establishes
+the addressed device, not the accuracy or identity of the physical sensor
+behind the register.
+
+The GF100 fuse accessor reads 0x21100 plus the offset, with access-control
+writes restored under a lock. No evidence currently justifies changing that
+mechanism or scanning for alternative fuse addresses.
 
 ## 3. Existing evidence of sensor activity
 
@@ -82,12 +97,79 @@ Using the documented PTHERM field names, 0x20008 indicates the enable bit set, t
 
 The N002 raw register reads are not a controlled comparison of the N004 boot and must not be used to calculate temperature accuracy across variants.
 
+### N004 calibration extension: hardware results
+
+Running srcversion `231DB93F0B3E5E6D57A8676`, Build 004, Secure Boot
+enabled, 2027-01-01. The NVIDIA renderer remained functional according to
+the preceding diagnostic tests. These samples were produced by the existing
+sensor setup path, not by a controlled load test.
+
+| Register / fuse offset | 19:04:58 | 19:05:34 |
+| --- | --- | --- |
+| PFUSE 0x1a0 / 0x1a4 / 0x1a8 | 0 / 0 / 0 | 0 / 0 / 0 |
+| PTHERM 0x20400 | 0x2d (45) | 0x2a (42) |
+| PTHERM 0x20008 | 0xc0083689 | 0xc0083652 |
+| PTHERM 0x2000c | 0x00009c40 | 0x00009c40 |
+| PTHERM 0x20010 | 0x00000000 | 0x00000000 |
+| PTHERM 0x20014 | 0x05f803b6 | 0x05f803b6 |
+| PTHERM 0x2001c | 0x058e0375 | 0x058e0375 |
+| Existing hwmon result | -19 / ENODEV | Not separately reported |
+
+Under the pinned reverse-engineered field definitions, the ADC field changes
+from 0x3689 to 0x3652, the sensor enable bit is set and the forced-temperature
+bit is clear. The calibration disable and software override bits are clear.
+The effective slope field is 950 and the base field is 885 (difference +65);
+the effective offset field is 1528 and the base field is 1422 (difference
++106). Both differences are nonzero while the two read fuse corrections are
+zero. This is inconsistent with a literal application of the documented
+base-plus-fuse relation to these samples. It is not proof of an incorrect
+fuse read, a correct temperature, or a particular alternative offset. The
+field definitions and the origin of the effective coefficients on GF117
+remain to be established. The journal includes the known 0x6013d4 PRIVRING
+fault; it provides no proof of an additional fault caused by the new reads.
+
+### Thermal consumers and alternative sensor paths
+
+The reviewed N004 archive contains the GF117 device table, fuse, thermal,
+VBIOS and I2C implementations, plus hwmon. In `nvkm/subdev/therm/gf119.c`,
+GF117 uses the G84 temperature callback and software threshold polling.
+In `therm/temp.c`, the alarm callback schedules the next one-second poll
+only if the temperature callback returns a nonnegative value. In
+`therm/base.c`, automatic fan management is rejected when the callback
+reports an invalid sensor. An unconditional success return would therefore
+change thermal behavior, not just make a value appear in `sensors`.
+This does not establish whether hardware or embedded-controller protection
+is active.
+
+The existing `therm/ic.c` path also checks the VBIOS DCB external-device
+table (`bios/extdev.c`) for LM89-compatible or ADT7473 monitoring chips,
+with a fallback probe list when the VBIOS permits it. Detected clients use
+separate I2C hwmon drivers. That path does not replace the internal
+`g84_temp_get()` callback. The VBIOS thermal table (`bios/therm.c`) contains
+software calibration fields and thermal thresholds; older NV40/NV50
+callbacks use those coefficients directly, but G84/GF119 does not.
+We have only the table parsers, not the actual GPU ROM bytes.
+
+The external [Twilight0 Maxwell fallback](https://github.com/Twilight0/nouveau-dkms/blob/4e0e7702b55de75100bde2c944cef90219ec223b/patches/0030-drm-nouveau-maxwell1-therm-fuse-fallback.patch)
+reports a similar symptom on a GM108 board. It changes the GM107-family
+callback to accept plausible register values even with a zero fuse; that
+patch is not in the Fermi-core series and does not establish GF117
+calibration or safe thermal behavior. Do not port it on that basis.
+
 ## 4. Calibration investigation in the maintained N004 patch
 
 1. Retain all original safety decisions and thermal behavior.
-2. The existing [local patch](../../patches/nouveau/0001-gf117-thermal-diagnostics.patch) now includes two additional fuse reads (0x1a0 and 0x1a4) and five PTHERM reads (0x20008, 0x2000c, 0x20010, 0x20014 and 0x2001c), only on GF117 when the validity fuse reports zero. The normal initialization, fuse condition and original diagnostic messages are retained. The change must still pass the real Build 004 build/ABI, signing and hardware tests. No additional temperature format or undocumented register is read.
-3. Record ADC and temperature register samples at defined GPU active states. Check for invalid reads, bus faults, forced-temperature mode, plausible trends and repeatability.
-4. Investigate whether the GF117 platform uses another internal sensor mechanism or an external thermal path. Inspect the GPU's VBIOS thermal/GPIO/I2C tables and known historical driver implementations; do not assume the presence of a specific external sensor.
+2. The existing [local patch](../../patches/nouveau/0001-gf117-thermal-diagnostics.patch) now includes two additional fuse reads (0x1a0 and 0x1a4) and five PTHERM reads (0x20008, 0x2000c, 0x20010, 0x20014 and 0x2001c), only on GF117 when the validity fuse reports zero. The normal initialization, fuse condition and original diagnostic messages are retained. The extension passed the Build 004 build/ABI, signing and initial boot checks; sensor qualification remains open. No additional temperature format or undocumented register is read.
+3. Review existing boot messages and the registered hwmon/I2C device names
+   and topology. Do not actively scan I2C buses, wake the GPU for raw
+   register reads, or change power management.
+4. If a previously saved GPU VBIOS image exists, inspect its thermal/GPIO/I2C
+   tables offline. Otherwise identify a supported, non-invasive acquisition
+   method before requesting a ROM; do not bypass Secure Boot or lockdown.
+   Check the already implemented GF117 speedo read path against existing
+   logs if present. Absence of a debug message is not a zero fuse.
+   A future source change requires a concrete hypothesis based on these
+   results; no new module variant or compilation is needed for this step.
 5. Compare against an independently credible GPU-specific temperature reference if available. CPU and ACPI values alone are insufficient to establish GPU measurement accuracy.
 6. Preserve both existing BIOS setup-defaults snapshots and compare the new journal against the same Build 004 baseline.
 
@@ -117,4 +199,4 @@ Do not approve GPU or DDR3 reclocking solely on the basis of these diagnostic sa
 - [Pinned PFUSE register database](https://github.com/envytools/envytools/blob/f102b82381f3f11cee113d16374c87091db039d9/rnndb/bus/pfuse.xml).
 - [Pinned PTHERM register database](https://github.com/envytools/envytools/blob/f102b82381f3f11cee113d16374c87091db039d9/rnndb/pm/ptherm.xml).
 
-Source and measurements: GPU-Chef Build 004 commit `51512a652ba2030254811cb1a5467cce265b1a5d`, reported N002 and N004 laptop journals. No new measurement or hardware change is performed by this document.
+Source and measurements: GPU-Chef Build 004 commit `51512a652ba2030254811cb1a5467cce265b1a5d`, reported N002 and N004 laptop journals and the supplied N004 source archive. No new measurement or hardware change is performed by this document.
