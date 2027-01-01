@@ -1,41 +1,42 @@
-# GPU-Chef N001 — Stock-Nouveau Deployment und Driver Selector
+# N001 — Stock Nouveau deployment and driver selection
 
-Stand: 30.12.2026. Nur Build004, 7.0.0-999-generic, amd64, HP 15 / GF117 10de:1140.
-Ein Kernel, kein Austausch der originalen Paketdateien, kein Reboot durch die Skripte.
+[Back to Nouveau overview](../README.md) · [Build guide](BUILD.md)
 
-## 1. Entwicklungs-PC
+This procedure applies to the unchanged Build 004 source built as an
+external module for the reference HP laptop. It is not a deployment
+procedure for the experimental N002 or N003 drivers.
 
-Die Skripte benötigen das vorhandene gemeinsame `scripts/lib/reference.sh` und
-`scripts/deploy/verify-packages.sh`. Sie ergänzen die gemeinsame Deployment-Infrastruktur
-und verändern keine vorhandenen Kernel-Pakete, Schlüssel oder gemeinsamen Skripte.
+## 1. Prepare the deployment on the development computer
 
-Nach der erfolgreichen N001-Kompilierung im bereits bekannten Workspace:
+From the repository root, use the actual N001 workspace containing a
+completed stock module build. The following path is the original tested
+workspace; substitute the stock rebuild directory described in the
+[build guide](BUILD.md#2-choose-a-variant) if producing a fresh stock build.
 
 ```bash
-cd ~/coding/github/gpu-chef
 ./nouveau/scripts/prepare-deploy.sh --check nouveau/work/N001-stock-WzFJwe
 ```
 
-Der Check prüft den Referenzcommit, die drei bekannten Build004-Dateihashes,
-die Paketmanifestdatei, die lokale Quelle gegen jeden Git-Blob, die Konfiguration,
-alle 670 importierten Symbolversionen, Vermagic, Abhängigkeiten und Modalias-Liste.
-Ein abweichender srcversion-Wert wird protokolliert, aber nicht mit Vermagic verwechselt.
-Der Check erzeugt keine Signatur und kein dauerhaftes Deployment.
+The check compares the reference artifact hashes, package manifest,
+configuration, tracked source blobs, 670 imported symbol CRCs, vermagic,
+dependencies and aliases. A different srcversion is reported separately.
+This mode neither signs a module nor creates the deployment.
 
-Wenn der Check erfolgreich war:
+If the check succeeds:
 
 ```bash
 ./nouveau/scripts/prepare-deploy.sh --create nouveau/work/N001-stock-WzFJwe
 ```
 
-Das Skript verifiziert das lokale Schlüsselpaar. Es kopiert das rohe Modul, entfernt
-DWARF-Debugdaten aus der Kopie (nicht dem Original), prüft anschließend BTF und
-Symbolversionen, signiert mit dem in Build004 konfigurierten Digest über
-`scripts/sign-file` und überprüft die angehängte CMS-Signatur gegen das vorhandene
-öffentliche Zertifikat. Falls ein Schritt scheitert, wird kein fertiges Deployment
-publiziert. Die tatsächliche Vertrauensentscheidung beim Laden trifft der Zielkernel.
+The script verifies the local signing key and certificate, copies the
+module, removes DWARF debug information from the copy, checks BTF and
+symbol versions, signs using the Build 004 digest and verifies the
+attached CMS signature against the public certificate. Use the existing
+local key and its passphrase; do not include credentials in commands,
+logs or project Git. The original module and reference packages are
+untouched. CMS verification does not by itself prove kernel trust.
 
-Ergebnis:
+The produced directory is:
 
 ```text
 deploy/gpu-chef/nouveau/N001/
@@ -48,16 +49,20 @@ deploy/gpu-chef/nouveau/N001/
 └── SHA256SUMS
 ```
 
-Nur diesen Ordner auf den USB-Stick kopieren. Keine Schlüsseldatei kopieren.
-Ein bereits vorhandener N001-Ordner wird nicht überschrieben; gegebenenfalls
-vor einem neuen Versuch gezielt archivieren. Die bestehenden Build004-Pakete
-bleiben vollständig unverändert.
+Create the common kernel deployment first using the
+[shared development guide](../../docs/DEVELOPMENT.md).
+Then add the Nouveau deployment as described here. Recreating the common
+deployment later can archive the combined directory. The N001 creation
+script also refuses to overwrite an existing N001 directory; explicitly
+archive it before creating another.
 
-## 2. HP-Laptop: zuerst nur prüfen
+Copy the combined `deploy/gpu-chef/` folder to the USB stick and merge
+or copy it carefully to `~/gpu-chef/` on the laptop, retaining historical
+benchmarks and prior deployments. Never copy the private signing key.
+For an already installed Build 004 system, only the new N001 subtree is
+needed for a driver-only test.
 
-Den Ordner vom USB-Stick in einen neuen lokalen Ordner, z.B.
-`~/gpu-chef/nouveau/N001`, kopieren. Nicht die historischen Benchmarks
-oder vorhandene Deployment-Verzeichnisse überschreiben. Dann:
+## 2. Verify on the laptop
 
 ```bash
 cd ~/gpu-chef/nouveau/N001
@@ -66,103 +71,117 @@ bash scripts/select.sh --status
 sudo bash scripts/select.sh --check stock
 ```
 
-`--check` prüft unter anderem die PCI- und Subsystem-ID, das installierte
-Build004-Modulpaket, den SHA256-Hash der tatsächlichen originalen Moduldatei,
-Secure Boot, MOK-Eintragung, Vermagic, Symbolversionen und die CMS-Signatur.
-Eine vorhandene alternative Kernel/Initramfs-Kombination muss erkannt werden.
+The selector verifies the device identity, installed reference module,
+package and module hashes, Secure Boot, MOK enrollment, vermagic,
+symbol versions, signature and the presence of an alternative kernel
+with its initramfs.
 
-**Vor --apply:** Im GRUB-Menü einen bekannten bootfähigen Rückfallweg
-verifizieren. Für den Intel-Laptop kann auch Build004 mit vorübergehendem
-Kernelparameter `module_blacklist=nouveau` als Rettungsweg geprüft werden.
-Dabei bleibt Secure Boot aktiviert. Nicht allein auf die Existenz einer
-Initramfs-Datei als Bootnachweis vertrauen. Wenn kein Rückfallweg bestätigt
-ist, nicht installieren.
+**Known selector issue:** the initially published version of
+`nouveau/scripts/deploy/select.sh` aborts when `mokutil --test-key`
+returns a nonzero exit status even if its output confirms that the
+certificate is already enrolled. The tested laptop used a corrected
+selector and regenerated manifest. Before distributing a new deployment,
+verify that the repository script handles that case and still rejects
+unconfirmed enrollment. If the check fails, stop and correct the source
+workflow; do not re-enroll an already trusted certificate, disable Secure
+Boot or bypass the integrity checks.
 
-Die MOK-Prüfung alleine garantiert nicht, dass die Build004-Kernel-Keyrings
-das Zertifikat tatsächlich für Module akzeptieren. Das ist Gegenstand des
-N001-Hardwaretests.
+**Before applying:** verify an actually bootable fallback in GRUB.
+An alternative kernel and initramfs on disk are not proof that they boot.
+On this Intel/NVIDIA system, a previously verified Build 004 boot with
+the temporary parameter `module_blacklist=nouveau` can also be a recovery
+path. Keep Secure Boot enabled. Do not proceed without a working fallback.
 
-## 3. Wechsel auf N001
+## 3. Select N001 for the next boot
 
-Erst nach Prüfung der Ausgabe:
+After successful verification:
 
 ```bash
 sudo bash scripts/select.sh --apply stock
 ```
 
-Explizit mit `stock` bestätigen. Das Skript sichert die bestehende Initramfs
-und ggf. die bisherige verwaltete Modulvariante unter
+Confirm by entering `stock`. The selector saves the previous initramfs
+and any managed override under
 `/var/backups/gpuchef/nouveau/7.0.0-999-generic/`.
 
-Es legt ausschließlich
-`/lib/modules/7.0.0-999-generic/updates/gpuchef/nouveau.ko` an,
-prüft die neue Auflösung mit modinfo nach depmod, regeneriert die Initramfs
-und kontrolliert den Nouveau-Pfad darin, falls enthalten. Bei einem
-festgestellten Fehler versucht es, die vorige Auswahl und die gesicherte
-Initramfs wiederherzustellen. Ein Stromausfall oder ein fehlgeschlagener
-Rollback erfordert manuelle Wiederherstellung. **Bei einem Fehler nicht rebooten.**
+It adds only the managed module:
 
-Das Paketmodul im kernel/-Verzeichnis wird nicht verändert. Kein modprobe -r,
-kein Live-Treibertausch und kein automatischer Neustart.
+```text
+/lib/modules/7.0.0-999-generic/updates/gpuchef/nouveau.ko
+```
 
-Erst nach erfolgreicher Ausgabe manuell rebooten.
+The legacy `gpuchef` component in this system path is intentional; the
+USB and laptop project directory is named `gpu-chef`. The packaged
+`kernel/drivers/gpu/drm/nouveau/nouveau.ko.zst` remains intact.
 
-## 4. Nach dem Neustart
+The selector runs depmod, regenerates the target initramfs and verifies
+the selected path. In case of a detected failure it attempts recovery
+from its backups. If any step fails, do not reboot until the previous
+selection and initramfs have been recovered. There is no live module
+unload and no automatic reboot.
+
+Reboot manually after reviewing a successful result.
+
+## 4. Verify the running driver
+
+After reboot:
 
 ```bash
 uname -r
 mokutil --sb-state
-cat /sys/kernel/security/lockdown
+sudo cat /sys/kernel/security/lockdown
 cat /proc/sys/kernel/tainted
 bash scripts/select.sh --status
-sudo journalctl -b -k --no-pager | grep -Ei 'nouveau|module verification|signature|lockdown'
+glxinfo -B
 DRI_PRIME=pci-0000_09_00_0 glxinfo -B
+sudo journalctl -b -k --no-pager | \
+    grep -Ei 'nouveau|module verification|signature|lockdown'
 ```
 
-modinfo -n zeigt die Auswahl auf der Festplatte; /sys/module/nouveau/srcversion
-zeigt die tatsächlich geladene Variante, sofern vom Kernel exportiert.
-Der neue externe Build kann den Out-of-tree-Taint setzen, auch bei gültiger
-Signatur. Nicht als Secure-Boot-Fehler interpretieren, aber dokumentieren.
-Danach Referenzbenchmarks, Runtime-PM, Suspend, Reboot und Shutdown validieren.
+The on-disk selection displayed by modinfo is distinct from the version
+currently loaded in the kernel. Use the running srcversion and the
+[validation reference values](VALIDATION.md#n001--hardware-validation)
+to distinguish the two. The external module can set the out-of-tree
+taint flag despite having an accepted signature.
 
-## 5. Original wieder auswählen
+Run the benchmarks and stability checks in [validation](VALIDATION.md).
+
+## 5. Switch back to the original packaged module
 
 ```bash
-sudo bash scripts/select.sh --check original
+sudo bash scripts/select.sh --check original &&
 sudo bash scripts/select.sh --apply original
 ```
 
-Explizit mit `original` bestätigen. Nur die verwaltete Override-Datei wird
-entfernt, depmod und update-initramfs laufen erneut. Nach erfolgreicher
-Ausgabe manuell rebooten. Das Skript erlaubt diesen Rückwechsel auch aus
-einem alternativen Kernel auf demselben HP, sofern Build004 installiert ist.
+Confirm with `original`. This removes the managed override and rebuilds
+the module index and initramfs. Reboot manually only after the operation
+has completed successfully, then repeat the running-driver checks.
 
-### Manueller Notfallweg
+### Manual recovery
 
-Falls Build004 wegen des Testmoduls nicht startet: in GRUB den geprüften
-Alternativkernel oder Build004 mit `module_blacklist=nouveau` wählen. Sobald
-das System läuft, das obige Restore-Skript verwenden. Falls das Skript
-nicht verfügbar ist, nur den bekannten Override entfernen und den
-Modulindex/Initramfs explizit für Build004 neu erzeugen:
+If Build 004 fails to boot, select the previously verified fallback in
+GRUB. Run the normal original-driver selection when possible.
+If the selector is unavailable, the following commands restore only the
+known managed override for the target release; check that this is the
+GPU-Chef-managed file before removing it.
 
 ```bash
 sudo rm -f /lib/modules/7.0.0-999-generic/updates/gpuchef/nouveau.ko
-sudo depmod -a 7.0.0-999-generic
-sudo update-initramfs -u -k 7.0.0-999-generic
+sudo depmod -a 7.0.0-999-generic &&
+sudo update-initramfs -u -k 7.0.0-999-generic &&
 modinfo -k 7.0.0-999-generic -n nouveau
 ```
 
-Nur manuell neu starten, wenn der originale Paketmodulpfad angezeigt wird
-und die Regenerierung erfolgreich war. Bei einem Fehler das gespeicherte
-Initramfs-Backup verwenden und Ursache klären.
+The original package module path must be shown and all commands must
+succeed before rebooting. If recovery fails, use the saved initramfs
+backup and investigate before continuing.
 
-## 6. Weitere Varianten
+## 6. Experimental variants
 
-Der Selector ist bewusst zunächst auf `stock` und `original` beschränkt.
-Nouveau-fix und nouveau-dkms dürfen erst nach Review, Portierung auf das
-exakte Build004-ABI, separater Kompilierung und Signatur als weitere
-Auswahloptionen freigegeben werden. Keine direkten Upstream-Installer
-ausführen. Keine Änderungen an P-States oder der GF117-PMU mit N001.
+The current tested selector supports `stock` and `original` only.
+Do not place N002 or N003 modules in the stock slot or run an upstream
+installer as a substitute for reviewed deployment support. See the
+[release criteria](VALIDATION.md#research-and-release-criteria).
 
-Nur Skripte, Dokumentation und Tests in Git übernehmen; generierte Pakete,
-Module, Schlüssel und lokale Build-Artefakte bleiben privat/lokal.
+Repository-relative links in this guide are intended for the source
+repository; a standalone deployment may not contain the linked pages.

@@ -1,48 +1,87 @@
-# GPU-Chef – Nouveau / Fermi GF117
+# GPU-Chef — Nouveau / Fermi GF117
 
-Fermi-Chat: isolierte Treiberentwicklung (NVIDIA 820M, GF117M, PCI 10de:1140,
-Subsystem 103c:2212). Allgemeiner Chat: gemeinsamer Kernel, ABI,
-Signing-Infrastruktur, SATA, ACPI, Deployment.
-Kein unabhängiger vollständiger Kernel-Build.
+GPU-Chef investigates the performance and power-management limitations of
+the NVIDIA GeForce 820M (GF117M/NVD7) under Nouveau. The goal is to develop
+and validate targeted improvements without replacing the stable shared
+kernel or maintaining a second complete kernel build.
 
-## Lokale Struktur
+## Target hardware and kernel
 
-- upstream/nouveau-fix/: externer Git-Clone (nicht in GPU-Chef committen)
-- work/: temporäre Treiberkopien
-- build/: Modul-Build-Artefakte
-- scripts/, docs/, tests/, config/: von GPU-Chef gepflegt, GitHub
-- ../patches/nouveau/: geprüfte eigene Deltas relativ zum Kernel-Root
+| Component | Reference |
+|---|---|
+| Test system | HP 15-r102ng |
+| Dedicated GPU | NVIDIA GeForce 820M, GF117M, 1 GiB DDR3 |
+| PCI ID / subsystem | `10de:1140` / `103c:2212` |
+| Integrated GPU | Intel HD Graphics 4400 |
+| Kernel | Build 004, `7.0.0-999-generic` |
+| Graphics stack | Nouveau 1.4.2, Mesa 25.2.8 |
+| Secure Boot | Enabled |
 
-Upstream: https://github.com/xnderv/nouveau-fix
-Das Projekt ist experimentell. Für GF117 muss die bislang unklare PMU- und
-Speicher-Reclocking-Unterstützung separat untersucht werden.
+The [shared development guide](../docs/DEVELOPMENT.md) defines the kernel
+source, configuration, ABI, signing infrastructure and package workflow.
 
-## Vorprüfung
+## Research objectives
 
-```bash
-./nouveau/scripts/clone-upstream.sh --check
-./nouveau/scripts/check-build-env.sh
-```
+- Measure actual GPU and VRAM clocks, VBIOS performance states and temperature.
+- Investigate GF117 PMU/PDAEMON initialization and compatible firmware.
+- Evaluate GPU core/shader reclocking before DDR3 memory reclocking.
+- Investigate power management using validated clock, voltage and thermal limits.
+- Measure performance and stability against the unchanged reference.
 
-Nach Review eines tatsächlich identifizierten Upstream-Commits (40 Zeichen):
+A missing PMU assignment in the reference driver is a research question, not
+proof that the hardware cannot support a PMU. See the [validation and research
+plan](docs/VALIDATION.md) for the evidence and release criteria.
 
-```bash
-./nouveau/scripts/clone-upstream.sh EXACT_REVIEWED_COMMIT_SHA
-```
+## Driver variants
 
-Der Platzhalter muss ersetzt werden. Das Skript holt genau einen Commit
-shallow und führt kein fremdes Build- oder Installationsskript aus.
-Die Commit-ID in der Dokumentation festhalten.
+Status as of 1 January 2027, based on the reported development and laptop tests.
 
-Es wird noch kein Modul kompiliert. Gemeinsame Zielversion ist
-7.0.0-999-generic, Build004. Kernelartefakte liegen unter
-gpuchef-kernel-test-7.0.0-61/debian/build/build-generic/.
+| ID | Driver source | Status |
+|---|---|---|
+| Build 004 | Original packaged Nouveau | Stable reference |
+| N001 | Unchanged Build 004 source, built separately | Signed, boot/render and rollback tested |
+| N002 | [xnderv/nouveau-fix](https://github.com/xnderv/nouveau-fix) port | Module compiled; ABI checks passed |
+| N003 | [Twilight0/nouveau-dkms](https://github.com/Twilight0/nouveau-dkms), full native series | Preparation stopped at patch 0036 |
+| N003-Fermi | Twilight0 Fermi-oriented upstream profile | Preparation stopped at patch 0041 |
+| N003-Fermi-Core | Reduced Fermi comparison profile | Prepared as a build option; build result pending |
+| N004 | GPU-Chef's own GF117 changes | Planned |
 
-## Integration
+These are alternative builds of the same kernel module, not independent
+kernels. For exact variant names, commands, local workspace IDs and
+prerequisites, use the [module build guide](docs/BUILD.md). External patch
+selection and provenance are documented in the
+[upstream integration guide](docs/N002-N003-BUILD.md).
 
-Stock-Nouveau zuerst separat bauen und auf ABI-Kompatibilität prüfen.
-Dann externe Patches auf einer lokalen isolierten Kopie prüfen, nicht
-direkt im gemeinsamen Worktree anwenden. Keine automatische PMU- oder
-Speicher-Taktänderung auf GF117. Signatur und Modul-Rollback testen.
-Geprüfte, normalisierte Patches in patches/nouveau/ versionieren. Die
-gemeinsame Arbeitsbasis wird erst nach Abstimmung geändert.
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `nouveau/config/` | Tracked upstream pins and variant configuration |
+| `nouveau/scripts/` | Tracked preparation, build and deployment tools |
+| `nouveau/tests/` | Tracked regression tests |
+| `nouveau/docs/` | Technical documentation |
+| `nouveau/upstream/` | Local upstream Git repositories |
+| `nouveau/work/` | Local isolated source trees, headers, modules and reports |
+| `nouveau/build/` | Reserved local build output area |
+| [`patches/nouveau/`](../patches/nouveau/README.md) | Reviewed GPU-Chef source deltas |
+
+Upstream repositories and generated workspaces are excluded from project Git.
+The current module builder writes its output to the variant workspace under
+`work/`, not to `build/`.
+
+## Documentation
+
+| Document | Responsibility |
+|---|---|
+| [Module build guide](docs/BUILD.md) | New developer setup, commands, outputs and failure handling |
+| [Upstream integration](docs/N002-N003-BUILD.md) | Pinned sources and patch selection |
+| [N002 Build 004 port](docs/N002-BUILD004-PORT.md) | Clock patch compatibility changes |
+| [Fermi profile evolution](docs/N002-N003-FERMI-UPDATE.md) | Full Fermi profile selection and its conflict |
+| [N003-Fermi-Core](docs/N003-FERMI-CORE.md) | Reduced profile rationale and scope |
+| [N001 deployment and rollback](docs/N001-DEPLOY.md) | Signing, USB deployment and driver selection |
+| [Validation and research plan](docs/VALIDATION.md) | Test evidence, known issues and outstanding work |
+| [Shared patch workflow](../docs/PATCH-WORKFLOW.md) | Export and integrate reviewed source changes |
+
+Start with the build guide on a development computer. Only the original
+packaged driver and N001 are currently supported by the tested driver
+selection workflow.

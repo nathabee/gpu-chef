@@ -1,43 +1,25 @@
-# Nouveau-Deltas
+# GPU-Chef Nouveau source deltas
 
-Hier werden geprüfte, GPU-Chef-spezifische Fermi-Patches gespeichert.
-Arbeitsbasis: Build004. Reihenfolge und benötigte Vorpatches dokumentieren.
-Externe Patches nicht blind übernehmen und keine bereits angewandten Deltas
-ein zweites Mal anwenden. Es sind noch keine experimentellen Patches aktiviert.
+This directory contains reviewed GPU-Chef changes to the Nouveau driver,
+recorded as patches relative to the Linux kernel root. Record each
+patch's source base, dependencies, application order and validation status.
 
+External patches are retrieved from the commits pinned in
+[upstream integration](../../nouveau/docs/N002-N003-BUILD.md). The
+generated queues and aggregate upstream diffs remain in local workspaces;
+they are not automatically accepted as GPU-Chef-authored changes.
 
+## Export and integration
 
-## Planned Module Build Workflow
+Use the [shared patch workflow](../../docs/PATCH-WORKFLOW.md) for export,
+review and integration. Current Nouveau workspaces contain a Git repository
+with kernel-root paths under `nouveau/work/<workspace>/src/`. Supply that
+repository via `--repo`; do not use `--driver-tree` for these workspaces.
 
-Status: under development.
+The baseline import and external patch commits are distinct from future
+GPU-Chef commits. Export only reviewed project deltas, preserving their
+dependency order. The exact build procedure is in the
+[module build guide](../../nouveau/docs/BUILD.md) and acceptance criteria
+in [validation](../../nouveau/docs/VALIDATION.md).
 
-All variants use the common GPU-Chef kernel ABI.
-
-### Stock Nouveau
-
-```bash
-./nouveau/scripts/prepare.sh stock
-./nouveau/scripts/build.sh stock
-```
-
-### nouveau-fix
-
-```bash
-./nouveau/scripts/prepare.sh nouveau-fix
-./nouveau/scripts/build.sh nouveau-fix
-```
-
-### nouveau-dkms
-
-```bash
-./nouveau/scripts/prepare.sh nouveau-dkms
-./nouveau/scripts/build.sh nouveau-dkms
-```
-
-### Driver deployment
-
-See [N001 Deployment](docs/N001-DEPLOY.md).
-
-### Patch management
-
-See [Shared Patch Workflow](../docs/PATCH-WORKFLOW.md).
+No GPU-Chef GF117 optimization patches have been accepted here yet.
