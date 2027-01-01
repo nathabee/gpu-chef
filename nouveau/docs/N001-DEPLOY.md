@@ -4,7 +4,8 @@
 
 This procedure applies to the unchanged Build 004 source built as an
 external module for the reference HP laptop. It is not a deployment
-procedure for the experimental N002 or N003 drivers.
+procedure for the experimental N002 or N003 drivers. For the new
+comparison workflow, see the [shared driver selector](SELECTOR.md).
 
 ## 1. Prepare the deployment on the development computer
 

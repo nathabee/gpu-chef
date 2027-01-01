@@ -40,11 +40,11 @@ Status as of 1 January 2027, based on the reported development and laptop tests.
 |---|---|---|
 | Build 004 | Original packaged Nouveau | Stable reference |
 | N001 | Unchanged Build 004 source, built separately | Signed, boot/render and rollback tested |
-| N002 | [xnderv/nouveau-fix](https://github.com/xnderv/nouveau-fix) port | Module compiled; ABI checks passed |
+| N002 | [xnderv/nouveau-fix](https://github.com/xnderv/nouveau-fix) port | Signed; boot and benchmark completed |
 | N003 | [Twilight0/nouveau-dkms](https://github.com/Twilight0/nouveau-dkms), full native series | Preparation stopped at patch 0036 |
 | N003-Fermi | Twilight0 Fermi-oriented upstream profile | Preparation stopped at patch 0041 |
-| N003-Fermi-Core | Reduced Fermi comparison profile | Prepared as a build option; build result pending |
-| N004 | GPU-Chef's own GF117 changes | Planned |
+| N003-Fermi-Core | Reduced Fermi comparison profile | Signed; boot and benchmark completed |
+| N004 | GPU-Chef's own GF117 diagnostic patch | Compiled; ABI checks passed; signed deployment and hardware test pending |
 
 These are alternative builds of the same kernel module, not independent
 kernels. For exact variant names, commands, local workspace IDs and
@@ -78,10 +78,13 @@ The current module builder writes its output to the variant workspace under
 | [N002 Build 004 port](docs/N002-BUILD004-PORT.md) | Clock patch compatibility changes |
 | [Fermi profile evolution](docs/N002-N003-FERMI-UPDATE.md) | Full Fermi profile selection and its conflict |
 | [N003-Fermi-Core](docs/N003-FERMI-CORE.md) | Reduced profile rationale and scope |
-| [N001 deployment and rollback](docs/N001-DEPLOY.md) | Signing, USB deployment and driver selection |
+| [N004 thermal diagnostics](docs/N004-DIAGNOSTICS.md) | First own GF117 patch and analysis checklist |
+| [N001 deployment and rollback](docs/N001-DEPLOY.md) | Original stock-only procedure and emergency recovery |
+| [Shared driver selector](docs/SELECTOR.md) | Packaging the existing three modules and controlled comparison |
 | [Validation and research plan](docs/VALIDATION.md) | Test evidence, known issues and outstanding work |
 | [Shared patch workflow](../docs/PATCH-WORKFLOW.md) | Export and integrate reviewed source changes |
 
-Start with the build guide on a development computer. Only the original
-packaged driver and N001 are currently supported by the tested driver
-selection workflow.
+Start with the build guide on a development computer. The original
+packaged driver and N001 have passed the previous boot/rollback test.
+The shared selector has enabled the N002 and N003-Fermi-Core comparison.
+See [validation](docs/VALIDATION.md) for scores and outstanding qualification.

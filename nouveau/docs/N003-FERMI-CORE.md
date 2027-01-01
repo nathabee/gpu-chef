@@ -47,6 +47,6 @@ All exclusions are logged in the variant's `series.tsv`. None of the
 other N003 workspaces needs to be modified for this experiment.
 
 The [build guide](BUILD.md#n003-fermi-core--reduced-comparison-profile)
-contains the commands. No independent preparation or compilation result
-for this reduced profile has yet been reported; consult
-[validation](VALIDATION.md) for the next acceptance steps.
+contains the commands. The reduced profile has compiled successfully
+and passed the reference ABI checks. See [validation](VALIDATION.md#n003--comparison-work)
+for the evidence and [shared selector](SELECTOR.md) for the planned hardware test.

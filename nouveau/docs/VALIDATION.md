@@ -44,11 +44,12 @@ glmark2 2023.01, off-screen, 1280 × 720, SSD, NVIDIA PRIME offloading.
 |---|---|
 | Original, gpu-manager masked | 402, 409, 393 (mean 401.3) |
 | N001, gpu-manager masked | 387 (one run) |
+| N002, gpu-manager masked | 386 (one run; -3.8% vs original mean) |
+| N003-Fermi-Core, gpu-manager masked | 398 (one run; -0.8% vs original mean) |
 
-The single N001 run is about 3.6% below the earlier original mean.
-It does not establish a performance regression or improvement; repeated,
-matched-condition runs are needed. A post-rollback benchmark result has
-not yet been supplied.
+Neither experimental driver demonstrated a performance gain with its default
+settings. Single-run differences do not establish a regression or gain;
+repeated, matched-condition runs are needed.
 
 Use the existing shared [benchmark and validation infrastructure](../../docs/VALIDATION.md).
 For the corresponding laptop benchmark command, from `~/gpu-chef`:
@@ -76,8 +77,8 @@ The development computer reported:
 | Aliases and dependencies | Unchanged |
 | ELF version sections and BTF | Verified by build script |
 | Raw nouveau.ko | Approximately 242 MiB including debug data |
-| Signing and installation | Not performed |
-| Hardware validation | Not performed |
+| Signing and installation | Signed; selected and booted |
+| Hardware validation | NVIDIA accelerated rendering and complete benchmark; full qualification pending |
 
 The nine new imports are `__msecs_to_jiffies`,
 `cancel_delayed_work_sync`, `delayed_work_timer_fn`, `kstrtouint`,
@@ -92,14 +93,38 @@ selection or VRAM reclocking is safe on GF117.
 The full and Fermi-oriented preparations stopped at the conflicts
 documented in [upstream integration](N002-N003-BUILD.md#n003--nouveau-dkms)
 and [Fermi profile evolution](N002-N003-FERMI-UPDATE.md#observed-conflict).
-The reduced [N003-Fermi-Core](N003-FERMI-CORE.md) selection has been
-defined; its independent build evidence is still pending.
+The reduced [N003-Fermi-Core](N003-FERMI-CORE.md) selection was prepared
+and compiled successfully on the development computer.
+
+| Check | Result |
+|---|---|
+| Module build | Successful, 2 min 52 s |
+| Imported symbol CRCs | 682 verified against Build 004 |
+| New / removed imports | 13 / 1 |
+| Aliases and dependencies | Unchanged |
+| ELF version sections and BTF | Verified by build script |
+| Raw nouveau.ko | Approximately 241 MiB including debug data |
+| Signing and hardware validation | Signed; boot, both accelerated renderers and complete NVIDIA benchmark; full qualification pending |
+
+Local source inspection confirmed that the GF106M voltage-ID override
+is gated to the Dell-specific quirk, not GF117. Default performance
+requests are disabled and NvFermiMemReclock defaults to false. The
+clock initialization still has a PCIe link setup path, so this is not
+a strictly read-only module. GF117 PMU assignment is absent in both
+external variants.
+
+The [shared selector](SELECTOR.md) has enabled both comparison modules to
+boot and render on the laptop. N001 rollback was previously demonstrated;
+full stability and rollback qualification for the experimental variants is
+still pending.
 
 ## Known existing issues
 
 The following were reported with the original driver as well as N001:
 
-- PRIVRING MMIO write faults, including at address `6013d4`.
+- PRIVRING MMIO write faults, including at address `6013d4`. The write fault
+  `badf1001` at `50405c` was found in the pre-N003 journal; N002 also reports
+  a read fault at that address.
 - Missing `nouveau/nvd7_fuc084` and `nouveau/nvd7_fuc084d` firmware,
   preventing initialization of the corresponding hardware video-decoder
   engine.
@@ -137,7 +162,6 @@ kernel release, test configuration and observed errors. If temperature
 or voltage behavior cannot be assessed, do not approve clock-changing
 experiments.
 
-The next development task is to finish the reduced comparison build and
-audit the initialization/default behavior of N002 and N003-Fermi-Core
-before adapting the tested N001 deployment mechanism. No experimental
-variant has yet passed the hardware release criteria.
+The next development task is [N004 thermal diagnostics](N004-DIAGNOSTICS.md).
+Return to the original driver after comparison. No experimental variant has
+yet passed the hardware release criteria.

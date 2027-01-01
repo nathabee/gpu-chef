@@ -1,0 +1,50 @@
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
+@@ -2,12 +2,22 @@
+ g84_sensor_setup(struct nvkm_therm *therm)
+ {
+ 	struct nvkm_device *device = therm->subdev.device;
++	u32 fuse = nvkm_fuse_read(device->fuse, 0x1a8);
+ 
+ 	/* enable temperature reading for cards with insane defaults */
+-	if (nvkm_fuse_read(device->fuse, 0x1a8) == 1) {
++	if (fuse == 1) {
+ 		nvkm_mask(device, 0x20008, 0x80008000, 0x80000000);
+ 		nvkm_mask(device, 0x2000c, 0x80000003, 0x00000000);
+ 		mdelay(20); /* wait for the temperature to stabilize */
+ 	}
++
++	/* Diagnostic only: a raw value does not override the sensor fuse gate. */
++	if (device->chipset == 0xd7) {
++		u32 raw = nvkm_rd32(device, 0x20400);
++
++		nvkm_info(&therm->subdev,
++			  "GPU-Chef N004: thermal fuse[0x1a8]=0x%08x raw[0x20400]=0x%08x fuse_ok=%d\n",
++			  fuse, raw, fuse == 1);
++	}
+ }
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+--- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
++++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+@@ -2,8 +2,18 @@
+ {
+ 	struct nouveau_drm *drm = nouveau_drm((struct drm_device *)data);
+ 	struct nvkm_therm *therm = nvxx_therm(drm);
++	int temp = -ENODEV;
+ 
+-	if (!therm || !therm->attr_get || nvkm_therm_temp_get(therm) < 0)
++	/* Preserve the original short-circuit and read the sensor only once. */
++	if (therm && therm->attr_get)
++		temp = nvkm_therm_temp_get(therm);
++
++	if (attr == hwmon_temp_input && channel == 0)
++		dev_info(((struct drm_device *)data)->dev,
++			 "GPU-Chef N004: hwmon temp: therm=%d attr_get=%d ret=%d\n",
++			 !!therm, therm && !!therm->attr_get, temp);
++
++	if (temp < 0)
+ 		return 0;
+ 
+ 	switch (attr) {

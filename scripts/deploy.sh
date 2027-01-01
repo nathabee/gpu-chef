@@ -21,6 +21,8 @@ MODS=("$SRC"/linux-modules-"$REL"_*.deb)
 echo "Source: $SRC"
 echo "Destination: $DEST"
 echo "Kernel release: $REL"
+HARDWARE_TOOL="$PROJECT_ROOT/scripts/tools/hardware-diagnostics.py"
+[[ -f "$HARDWARE_TOOL" && ! -L "$HARDWARE_TOOL" ]] || die 'Missing or unsafe hardware diagnostic tool.'
 [[ "$MODE" == --create ]] || { echo 'Checks complete; no files copied.'; exit 0; }
 mkdir -p "$PROJECT_ROOT/deploy"
 T="$(mktemp -d "$PROJECT_ROOT/deploy/.stage-XXXXXX")"
@@ -32,6 +34,8 @@ for f in "$PROJECT_ROOT/scripts/deploy/"*.sh; do
     [[ -f "$f" && ! -L "$f" ]] || die "Unsafe script: $f"
     install -m 755 "$f" "$T/gpu-chef/scripts/"
 done
+mkdir -p "$T/gpu-chef/scripts/tools"
+install -m 755 "$HARDWARE_TOOL" "$T/gpu-chef/scripts/tools/"
 for f in "$PROJECT_ROOT/docs/"*.md; do
     [[ -f "$f" && ! -L "$f" ]] || die "Unsafe document: $f"
     cp -p "$f" "$T/gpu-chef/docs/"

@@ -22,4 +22,9 @@ dependency order. The exact build procedure is in the
 [module build guide](../../nouveau/docs/BUILD.md) and acceptance criteria
 in [validation](../../nouveau/docs/VALIDATION.md).
 
-No GPU-Chef GF117 optimization patches have been accepted here yet.
+| Patch | Base | Scope / status |
+|---|---|---|
+| `0001-gf117-thermal-diagnostics.patch` | Build 004, `51512a652ba2030254811cb1a5467cce265b1a5d` | Diagnostic logging; module build and ABI passed; hardware validation pending |
+
+See [N004 thermal diagnostics](../../nouveau/docs/N004-DIAGNOSTICS.md).
+No reclocking or PMU activation patch has been accepted yet.
