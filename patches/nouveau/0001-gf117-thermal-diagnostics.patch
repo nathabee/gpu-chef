@@ -1,7 +1,7 @@
 diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
 --- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c
-@@ -2,12 +2,22 @@
+@@ -2,12 +2,42 @@
  g84_sensor_setup(struct nvkm_therm *therm)
  {
  	struct nvkm_device *device = therm->subdev.device;
@@ -22,6 +22,26 @@ diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/g84.c b/drivers/gpu/drm/n
 +		nvkm_info(&therm->subdev,
 +			  "GPU-Chef N004: thermal fuse[0x1a8]=0x%08x raw[0x20400]=0x%08x fuse_ok=%d\n",
 +			  fuse, raw, fuse == 1);
++
++		/* Inspect calibration only when the validity fuse is zero. */
++		if (fuse == 0) {
++			u32 slope = nvkm_fuse_read(device->fuse, 0x1a0);
++			u32 offset = nvkm_fuse_read(device->fuse, 0x1a4);
++			u32 adc = nvkm_rd32(device, 0x20008);
++			u32 mode = nvkm_rd32(device, 0x2000c);
++			u32 sw = nvkm_rd32(device, 0x20010);
++			u32 hw = nvkm_rd32(device, 0x20014);
++			u32 base = nvkm_rd32(device, 0x2001c);
++
++			nvkm_info(&therm->subdev,
++				  "GPU-Chef N004: thermal calibration fuse[0x1a0]=0x%08x "
++				  "fuse[0x1a4]=0x%08x\n", slope, offset);
++			nvkm_info(&therm->subdev,
++				  "GPU-Chef N004: thermal calibration mmio[0x20008]=0x%08x "
++				  "mmio[0x2000c]=0x%08x mmio[0x20010]=0x%08x "
++				  "mmio[0x20014]=0x%08x mmio[0x2001c]=0x%08x\n",
++				  adc, mode, sw, hw, base);
++		}
 +	}
  }
  

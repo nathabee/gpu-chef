@@ -13,23 +13,28 @@ N002 boot snapshots reported register 0x020400 as 0x2f and 0x2d (47 and
 45 decimal). The GF117 device table selects the GF119 thermal implementation,
 which uses g84_temp_get(). This function reads 0x020400 only if
 nvkm_fuse_read(device->fuse, 0x1a8) equals 1. The raw register values are
-consistent with temperatures, but the fuse result and reliability have
-not yet been verified.
+consistent with temperatures, but the initial N004 measurements confirmed
+a zero fuse and did not establish temperature accuracy.
 
 The original hwmon visibility callback hides the temperature attributes
 when the thermal object or attr_get callback is missing, or when
 nvkm_therm_temp_get() returns a negative value.
 
-## First local patch
+## Maintained local patch
 
 [0001-gf117-thermal-diagnostics.patch](../../patches/nouveau/0001-gf117-thermal-diagnostics.patch)
-has two changes:
+is maintained in place against Build 004; Git tracks its history. See
+[thermal research](GF117-THERMAL.md) for measurements and register meanings.
+It contains two focused changes:
 
 - At the existing G84 sensor setup, retain the original fuse read and
   conditional setup. On chipset 0xd7, log the fuse value and read register
-  0x020400 once for diagnostics. A raw reading is never accepted as a
-  valid temperature merely because it looks plausible. The extra MMIO
-  read is limited to GF117; inspect the kernel journal for new bus faults.
+  0x020400 once for diagnostics. If the validity fuse is zero, additionally
+  log the two neighboring calibration fuse offsets and five documented
+  PTHERM registers. Read them once per existing sensor setup invocation.
+  The existing log format remains unchanged for the hardware collector.
+  A plausible raw value is never accepted as a valid temperature.
+  Inspect the kernel journal for new bus faults.
 - At hwmon temperature visibility evaluation, retain the original
   short-circuit and return values. For the input attribute and first
   channel, report the presence of the thermal object and attr_get
@@ -39,15 +44,19 @@ has two changes:
 No change is made to clock selection, voltage, fan policy, performance
 states, PMU firmware or DDR3 timings. The sensor fuse gate is not bypassed.
 The normal initialization still performs its existing register writes;
-the added diagnostic register access is a read, not a fuse write.
+the added PTHERM accesses are reads. The existing fuse accessor
+briefly changes access-control registers and restores them; it does not
+program fuses.
 The patch does not expose a new sysfs or debugfs interface and does not
 disable Secure Boot.
 
 The first build completed in approximately 3 min 4 s on the development
 computer. All 670 imported symbol CRCs matched Build 004, with no added or
-removed imports and unchanged aliases and dependencies. Hardware qualification
-is still pending. The build tooling checked the patch against the exact
-Build 004 commit before compilation.
+removed imports and unchanged aliases and dependencies. That build booted
+with Secure Boot enabled and exposed the original fuse-gated temperature
+failure. The extended calibration logging has not yet been built or tested
+on the laptop. The build tooling checked the initial patch against the
+exact Build 004 commit before compilation.
 Follow [N004 in the build guide](BUILD.md#n004--gpu-chef-thermal-diagnostics).
 Do not use a forced apply if the expected source differs.
 
@@ -88,8 +97,10 @@ or hwmon visibility callback ran (including registration failure).
 - [x] Identify the thermal register, fuse gate and hwmon visibility checks.
 - [x] Apply and compile the local diagnostic patch against Build 004.
 - [x] Verify the module ABI (670 matched imports).
-- [ ] Sign/deploy via the shared selector.
-- [ ] Collect fuse state and hwmon visibility evidence; verify sensor validity and runtime PM.
+- [x] Sign/deploy the initial N004 through the shared selector.
+- [x] Collect initial fuse state and hwmon visibility evidence, before and after BIOS setup defaults.
+- [ ] Compile and validate the calibration extension to the same patch.
+- [ ] Verify sensor validity, calibration and runtime PM; identify the correct temperature path.
 - [ ] Enable existing clock debug logging in a controlled diagnostic boot;
       record VBIOS P-states and current core, shader and memory clocks.
 - [ ] Trace existing PRIVRING faults and GF117 PMU mapping/firmware requirements.

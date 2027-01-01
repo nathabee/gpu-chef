@@ -1,6 +1,6 @@
 # GPU-Chef — GF117 thermal sensor research
 
-**Status:** N004 initial hardware measurements, 2027-01-01.
+**Status:** N004 initial hardware measurements and BIOS setup-defaults comparison, 2027-01-01; calibration extension pending hardware validation.
 
 [Overview](../README.md) | [N004 implementation](N004-DIAGNOSTICS.md) | [Validation](VALIDATION.md) | [Shared hardware and firmware investigation](../../docs/HARDWARE-INITIALIZATION.md)
 
@@ -17,6 +17,25 @@ N004, based on the unchanged Build 004 driver with diagnostic instrumentation on
 | 16:26:57 | 0x00000000 | 0x00000027 (39 decimal) | Not separately reported |
 
 The driver had both its thermal object and attribute callback at the initial visibility check. Its existing fuse gate rejected the value; this explains why the corresponding temperature attribute was hidden. The register samples are plausible, but they are **not validated GPU temperatures**.
+
+### BIOS setup-defaults control experiment
+
+The same kernel, N004 srcversion and Secure Boot state were retained.
+The diagnostics collector recorded the following first samples:
+
+| Observation | Before setup defaults | After setup defaults |
+| --- | --- | --- |
+| PFUSE 0x1a8 | 0x00000000 | 0x00000000 |
+| PTHERM 0x20400 | 0x0000002c (44) | 0x00000036 (54) |
+| Existing hwmon result | -19 / ENODEV | -19 / ENODEV |
+| AHCI reported port map | 0x1 | 0x1 |
+
+The reset did not change the fuse result or restore GPU hwmon temperature
+visibility. CPU and ACPI temperatures were also higher after the reset,
+but these readings were not simultaneous with the GPU register samples
+and cannot validate GPU temperature accuracy. The unchanged fuse result
+does not rule out every firmware or driver initialization issue.
+The private snapshots remain under the project's ignored logs directory.
 
 ## 2. Register and source reference
 
@@ -63,18 +82,31 @@ Using the documented PTHERM field names, 0x20008 indicates the enable bit set, t
 
 The N002 raw register reads are not a controlled comparison of the N004 boot and must not be used to calculate temperature accuracy across variants.
 
-## 4. Next diagnostic work (proposed N004 revision)
+## 4. Calibration investigation in the maintained N004 patch
 
 1. Retain all original safety decisions and thermal behavior.
-2. Collect the neighboring factory fuse corrections and the effective/base calibration coefficients using the existing driver access path.
+2. The existing [local patch](../../patches/nouveau/0001-gf117-thermal-diagnostics.patch) now includes two additional fuse reads (0x1a0 and 0x1a4) and five PTHERM reads (0x20008, 0x2000c, 0x20010, 0x20014 and 0x2001c), only on GF117 when the validity fuse reports zero. The normal initialization, fuse condition and original diagnostic messages are retained. The change must still pass the real Build 004 build/ABI, signing and hardware tests. No additional temperature format or undocumented register is read.
 3. Record ADC and temperature register samples at defined GPU active states. Check for invalid reads, bus faults, forced-temperature mode, plausible trends and repeatability.
 4. Investigate whether the GF117 platform uses another internal sensor mechanism or an external thermal path. Inspect the GPU's VBIOS thermal/GPIO/I2C tables and known historical driver implementations; do not assume the presence of a specific external sensor.
 5. Compare against an independently credible GPU-specific temperature reference if available. CPU and ACPI values alone are insufficient to establish GPU measurement accuracy.
-6. Preserve the pre-reset N004 observations for comparison if a separate platform-firmware investigation performs a controlled reset.
+6. Preserve both existing BIOS setup-defaults snapshots and compare the new journal against the same Build 004 baseline.
 
 Additional register fields (such as the alternate temperature registers named in the GF119-and-later database) require a chipset applicability review before adding reads to GF117. Do not force sensor enablement, invent calibration constants, bypass the fuse condition, change fan control or alter hardware thermal protections.
 
 The fuse semantics are documented by reverse engineering; the explanation for the observed 0 on this exact device remains open. See the shared [hardware initialization investigation](../../docs/HARDWARE-INITIALIZATION.md#2-different-kinds-of-persistent-and-runtime-state) for the distinction between fuse storage and firmware setup defaults. No BIOS reset is expected to reprogram a genuinely permanent fuse, although it may alter the surrounding hardware state and the observed readout.
+
+Interpret the new samples without changing the hardware:
+
+- Check whether the documented effective hardware coefficients agree
+  with the base coefficients plus the corresponding factory corrections.
+  Decode the fields and signed corrections only after checking raw reads
+  and chipset applicability; an agreement does not prove calibration accuracy.
+- Check sensor enable, forced-temperature mode, calibration disable,
+  and software-override fields. All-ones or otherwise implausible values
+  and any new MMIO faults require investigation, not a guessed correction.
+- If the internal validity flag remains zero, investigate the historical
+  motivation for the gate and VBIOS/I2C sensor paths before proposing a fix.
+  Do not simply accept an internal sensor because it produces plausible values.
 
 Do not approve GPU or DDR3 reclocking solely on the basis of these diagnostic samples.
 
