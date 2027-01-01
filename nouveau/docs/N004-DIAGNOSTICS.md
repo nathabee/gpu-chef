@@ -105,10 +105,11 @@ or hwmon visibility callback ran (including registration failure).
 - [x] Collect initial fuse state and hwmon visibility evidence, before and after BIOS setup defaults.
 - [x] Compile, sign, boot and collect the calibration extension logs from the same N004 patch.
 - [x] Review the existing thermal source and trace the upstream fuse-gate history.
-- [ ] Inspect existing hwmon/I2C topology and, if available, saved VBIOS data offline; see [thermal research](GF117-THERMAL.md#4-calibration-investigation-in-the-maintained-n004-patch).
+- [x] Inspect registered hwmon/I2C topology and saved board VBIOS offline; see [VBIOS findings](GF117-THERMAL.md#vbios-and-board-topology-offline-2027-01-01).
+- [ ] Review exact Build 004 GF117 voltage and GF100 clock implementations against the VBIOS PWM indication and populated P-states; no voltage or clock modification.
 - [ ] Verify sensor validity, calibration and runtime PM; identify the correct temperature path.
-- [ ] Enable existing clock debug logging in a controlled diagnostic boot;
-      record VBIOS P-states and current core, shader and memory clocks.
+- [ ] Record current core, shader and memory clocks using a verified read-only
+      path; VBIOS P-state table values have been decoded offline.
 - [ ] Trace existing PRIVRING faults and GF117 PMU mapping/firmware requirements.
 - [ ] Review controlled GPU state transitions only after reliable thermal,
       clock and voltage evidence; keep DDR3 reclocking a separate task.

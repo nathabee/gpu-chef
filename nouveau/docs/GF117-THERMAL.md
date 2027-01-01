@@ -1,6 +1,6 @@
 # GPU-Chef — GF117 thermal sensor research
 
-**Status:** N004 calibration extension boot-tested, 2027-01-01; sensor validity unresolved.
+**Status:** N004 calibration extension boot-tested and board VBIOS reviewed offline, 2027-01-01; sensor validity unresolved.
 
 [Overview](../README.md) | [N004 implementation](N004-DIAGNOSTICS.md) | [Validation](VALIDATION.md) | [Shared hardware and firmware investigation](../../docs/HARDWARE-INITIALIZATION.md)
 
@@ -148,7 +148,7 @@ separate I2C hwmon drivers. That path does not replace the internal
 `g84_temp_get()` callback. The VBIOS thermal table (`bios/therm.c`) contains
 software calibration fields and thermal thresholds; older NV40/NV50
 callbacks use those coefficients directly, but G84/GF119 does not.
-We have only the table parsers, not the actual GPU ROM bytes.
+The actual board VBIOS has now been reviewed offline (see below).
 
 The external [Twilight0 Maxwell fallback](https://github.com/Twilight0/nouveau-dkms/blob/4e0e7702b55de75100bde2c944cef90219ec223b/patches/0030-drm-nouveau-maxwell1-therm-fuse-fallback.patch)
 reports a similar symptom on a GM108 board. It changes the GM107-family
@@ -156,20 +156,99 @@ callback to accept plausible register values even with a zero fuse; that
 patch is not in the Fermi-core series and does not establish GF117
 calibration or safe thermal behavior. Do not port it on that basis.
 
+### VBIOS and board topology (offline, 2027-01-01)
+
+The cached NVIDIA VBIOS was exported from the running driver's read-only
+`/sys/kernel/debug/dri/2/vbios.rom` interface, after associating card2 with
+PCI device 0000:09:00.0. No firmware flash or direct ROM access was needed.
+The local backup `backups/vbios/GF117-75.17.7f.00.04.rom` is not a Git artifact.
+
+- SHA256: `86e815f6563f3c06990284a2b0fa60096740a72ff27d67e36649278ddef26fdb`
+- Dump size 57,344 bytes; the first PCI ROM image declares 56,832 bytes.
+- ROM signature 55 aa, PCIR at 0x188, vendor 10de, device 1140.
+- The legacy image checksum and the full dump's byte sum modulo 256 are zero.
+- BIT directory at 0x1a4; BIT B version 2 reports 75.17.7f.00.04.
+- These checks establish structural consistency, not authenticity or complete
+  functional correctness.
+
+The following fields were decoded offline using the supplied Build 004/N004
+VBIOS parser source; unknown tags were retained without guessing:
+
+| Table | ROM offset | Observed content |
+| --- | --- | --- |
+| BIT P (v2, length 0x48) | 0x0299 | Power management table pointers |
+| Thermal (v0x24) | 0xa452 | 14 entries, 3 bytes each |
+| Thermal devices (BIT P + 0x14) | None | Null pointer |
+| DCB external devices (v0x40) | 0x8ba0 | Eight unused entries; no identified external monitor |
+| DCB I2C (v0x40) | 0x89fd | Bus entries 3 and 5 are populated |
+| DCB GPIO (v0x41) | 0x8a4a | No normal fan PWM (0x09) or tachometer (0x3d) entries |
+
+Thermal table entries, in hexadecimal byte order:
+`01 e0 00`, `49 09 00`, `01 00 00`, `49 06 00`,
+`00 00 00`, `47 04 01`, then eight `ff 00 00` entries.
+The reviewed parser does not decode tags 0x47 and 0x49. No recognized
+0x10–0x13 software calibration coefficient entries or usual explicit
+threshold entries were found. This does not establish that the board
+lacks hardware calibration or thermal protection.
+
+The laptop enumerates `hwmon5` as nouveau, with its device symlink resolving
+to PCI 0000:09:00.0; CPU `coretemp` and ACPI `acpitz` belong to separate
+devices. The NVIDIA adapters bus-0003 and bus-0005 correspond to the VBIOS
+I2C entries; no external I2C sensor client appeared in that enumeration.
+Do not actively probe those buses. Firmware/EC-managed cooling is not
+excluded by these observations. No validated GPU-specific temperature
+reference has yet been obtained.
+
+### Additional VBIOS findings relevant to future reclocking
+
+The performance table at 0x91e5 (v0x40) contains two populated P-state IDs,
+0x07 and 0x0f, plus two unused 0xff entries. The table frequencies below
+use the upstream GF100 clock-domain mapping (GPC domain index 3, memory
+index 5, GPC/core display divisor 2). The exact local clock implementation
+still needs review.
+
+| VBIOS P-state | GPC domain | Core display convention | Memory domain | Voltage-map ID |
+| --- | ---: | ---: | ---: | --- |
+| 0x07 | 324 MHz | 162 MHz | 405 MHz | 9 |
+| 0x0f | 1250 MHz | 625 MHz | 1001 MHz | 7 |
+
+These are firmware table values, not measured frequencies or approved
+transition targets.
+
+The voltage table at 0x9ad5 (v0x50, flag byte 0x03) selects
+`NVBIOS_VOLT_PWM` in the reviewed `bios/volt.c` parser.
+The GPIO table also contains tag 0x81 (`DCB_GPIO_VID_PWM`) on line 11.
+This is a concrete reason to inspect the GF117 voltage backend before
+considering any reclocking: the public upstream
+[GF117 implementation](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gf117.c)
+uses GPIO VID callbacks rather than direct PWM voltage callbacks, while
+the [generic voltage implementation](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c)
+handles PWM differently from discrete VID entries. The
+[GK104 implementation](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk104.c)
+has a distinct PWM path, but its hardware registers must not be assumed
+compatible with GF117. These upstream references are not a substitute
+for checking the exact Build 004 source.
+
+The next step is purely source review of the local GF117 voltage backend,
+generic voltage constructor/lookup, and GF100 clock constructor. Determine
+whether the local backend understands the decoded board voltage scheme.
+This is a separate hypothesis from the unresolved thermal fuse result.
+No voltage measurement, voltage change, PWM modification, P-state request
+or thermal override was performed or is authorized by these findings.
+
 ## 4. Calibration investigation in the maintained N004 patch
 
 1. Retain all original safety decisions and thermal behavior.
 2. The existing [local patch](../../patches/nouveau/0001-gf117-thermal-diagnostics.patch) now includes two additional fuse reads (0x1a0 and 0x1a4) and five PTHERM reads (0x20008, 0x2000c, 0x20010, 0x20014 and 0x2001c), only on GF117 when the validity fuse reports zero. The normal initialization, fuse condition and original diagnostic messages are retained. The extension passed the Build 004 build/ABI, signing and initial boot checks; sensor qualification remains open. No additional temperature format or undocumented register is read.
-3. Review existing boot messages and the registered hwmon/I2C device names
-   and topology. Do not actively scan I2C buses, wake the GPU for raw
+3. The registered hwmon/I2C topology and the cached VBIOS have been
+   reviewed offline; see the findings above. Preserve the private ROM
+   and its hash. Do not actively scan I2C buses, wake the GPU for raw
    register reads, or change power management.
-4. If a previously saved GPU VBIOS image exists, inspect its thermal/GPIO/I2C
-   tables offline. Otherwise identify a supported, non-invasive acquisition
-   method before requesting a ROM; do not bypass Secure Boot or lockdown.
-   Check the already implemented GF117 speedo read path against existing
-   logs if present. Absence of a debug message is not a zero fuse.
-   A future source change requires a concrete hypothesis based on these
-   results; no new module variant or compilation is needed for this step.
+4. Review the exact Build 004 GF117 voltage backend and GF100 clock
+   constructor against the board's PWM voltage indication and performance
+   table. Resolve the calibration evidence separately. A future source
+   change requires a concrete hypothesis; no new module variant or
+   compilation is needed for this source review.
 5. Compare against an independently credible GPU-specific temperature reference if available. CPU and ACPI values alone are insufficient to establish GPU measurement accuracy.
 6. Preserve both existing BIOS setup-defaults snapshots and compare the new journal against the same Build 004 baseline.
 
