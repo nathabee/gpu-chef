@@ -21,6 +21,7 @@
 
 # Engineering Docs as Code
 !/engineering/
+!/checkpoints/
 !/engineering_docs/
 !/tests/
 !/.github/

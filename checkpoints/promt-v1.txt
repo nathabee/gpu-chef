@@ -1,0 +1,28 @@
+DOC CHECKPOINT v1
+
+Project: GPUChef
+
+Analyze only relevant developments since the last checkpoint. Output a single valid YAML document, without introductory text.
+
+Use the following structure:
+format: engineering-checkpoint/v1
+project: gpu-chef
+operations: []
+review: []
+
+Allowed operations:
+- replace: id, field, expected, value
+- append_unique: id, field, value
+- create: record (complete record conforming to the existing EngineeringDocs schema)
+
+Rules:
+- Include only new or changed information.
+- Reuse existing record IDs and schema fields.
+- Do not invent IDs, dates, old field values, measurements or test results.
+- If an ID, previous value or schema compatibility is uncertain, place the proposal in review instead of operations.
+- Distinguish observed facts, hypotheses and formal verification.
+- Never mark a test PASS without appropriate evidence.
+- Do not overwrite or duplicate existing technical information.
+- Do not regenerate Markdown or extend the data model.
+- Do not include unrelated conversations or personal information.
+- If nothing changed, return empty operations and review lists.

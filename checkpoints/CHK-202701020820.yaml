@@ -1,0 +1,131 @@
+format: engineering-checkpoint/v1
+project: gpu-chef
+operations:
+  - op: replace
+    id: EV-0005
+    field: description
+    expected: >-
+      Conversation excerpt from objdump of NVIDIA 390.157 nv-kernel.o_binary, including symbols
+      _nv007556rm and _nv007561rm. No semantic classification established.
+    value: >-
+      User-provided readelf, nm and objdump output from NVIDIA 390.157
+      nv-kernel.o_binary. The ELF symbol table retains original object-file
+      names despite anonymized function names. Relevant objects include
+      devinit_volt.o, voltdev_pwm.o, voltdev_pwm_sci.o and clkgf117.o.
+      Disassembly was supplied for _nv001155rm, _nv007535rm, _nv007553rm,
+      _nv007556rm and _nv007561rm. This constitutes static binary evidence,
+      not runtime hardware verification.
+
+  - op: replace
+    id: SP-0201
+    field: description
+    expected: >-
+      Analyze call sites and data flow for _nv007556rm and _nv007561rm; document confidence and
+      evidence.
+    value: >-
+      Analyze NVIDIA RM voltage-management functions and their hardware
+      dependencies.
+      Observed:
+      _nv007556rm implements ascending bubble sorting of an array of
+      pointers, comparing the first unsigned 32-bit field of each entry.
+      _nv007561rm performs configuration checks, table lookup and indirect
+      function calls.
+      _nv001155rm generates bounded table entries using signed interpolation.
+      _nv007535rm obtains a value through an indirect callback, matches it
+      against the second field of a table entry and returns the first field.
+      _nv007553rm performs table lookup followed by hardware-dependent
+      callbacks.
+      Reconstructed SCI table structure offsets include 0x8f8 for the
+      entry count and 0x900 for the pointer array.
+      Hypothesis:
+      These functions implement PWM voltage-table construction, lookup,
+      sorting and initialization or synchronization. The returned voltage
+      may represent a programmed target rather than a physical measurement.
+      The actual GF117 hardware backend, register addresses and runtime
+      execution path remain unverified.
+
+  - op: append_unique
+    id: SP-0201
+    field: sources
+    value: EV-0005
+
+  - op: replace
+    id: US-0205
+    field: status
+    expected: planned
+    value: in_progress
+
+  - op: replace
+    id: US-0207
+    field: status
+    expected: planned
+    value: in_progress
+
+review:
+  - topic: Checkpoint baseline
+    reason: >-
+      The previous checkpoint document was unavailable. Existing record
+      IDs, fields and expected values were checked against the GitHub main
+      branch. Changes should be reconciled with any newer local YAML records.
+
+  - topic: GF117 voltage backend mismatch
+    related_records:
+      - US-0204
+      - US-0207
+      - SP-0201
+    observed:
+      - The original GF117 VBIOS voltage table identifies PWM voltage control.
+      - Nouveau gf117_volt uses GPIO VID callbacks.
+      - Nouveau reports "current voltage unknown".
+      - NVIDIA 390.157 contains dedicated PWM voltage-management functions.
+    hypothesis: >-
+      Nouveau may lack the appropriate PWM voltage backend for this
+      particular GF117 board.
+    verification: >-
+      The actual NVIDIA GF117 hardware dispatch path and PWM register
+      mapping have not been established.
+    reason: >-
+      No dedicated voltage-backend investigation record was identified.
+      Review placement before creating or extending a record.
+
+  - topic: NVIDIA reference operating system
+    related_records:
+      - US-0207
+      - US-0802
+    proposal: >-
+      Establish a separate Ubuntu 22.04.1 reference installation using
+      NVIDIA 390.157 and the Linux 5.15 GA kernel. Use dual boot on the
+      existing SSD independently of the unresolved second SATA port.
+      Preserve the existing Xubuntu installation and Build 004.
+    status: planned
+    reason: >-
+      No dedicated record ID for the proprietary-driver dual-boot
+      reference installation was identified.
+
+  - topic: Reference driver comparison
+    related_records:
+      - US-0207
+      - US-0301
+      - US-0302
+      - US-0304
+      - US-0308
+    proposal: >-
+      Prioritize runtime observations with the original NVIDIA driver
+      over further unrestricted static disassembly. Compare available
+      GPU, shader and memory frequencies, automatic P-state transitions,
+      temperature readings, voltage information, PCIe link conditions,
+      hardware video decoding and reproducible benchmark results.
+    verification: >-
+      No proprietary-driver runtime measurements or formal test results
+      are available yet.
+
+  - topic: Development constraints
+    proposal: >-
+      Retain N004 as the maintained GPU-Chef Nouveau development variant.
+      Version incremental changes through Git rather than creating a new
+      driver variant for each investigation. Do not introduce voltage
+      changes, thermal protection bypasses or reclocking activation
+      before the required hardware evidence is available.
+    reason: >-
+      The existing decision record for this development constraint has
+      not been identified with sufficient certainty.
