@@ -89,3 +89,55 @@ Use source and output directories that are separate. The generator refuses to
 overwrite hand-written Markdown and only removes stale files with its own
 generated marker. The validator checks structure and references, not the truth
 of hardware claims or the existence/integrity of externally stored evidence.
+
+## Checkpoint import (v0.1.1)
+
+Save a ChatGPT checkpoint outside the authoritative directory, for example
+`checkpoints/CHK-YYYYMMDDHHMM.yaml` at the repository root. Do not put
+checkpoint files in `engineering/`. Copy from the fenced YAML code block to
+preserve indentation. Checkpoints are change proposals, not SSOT records.
+
+```bash
+python -m engineering_docs checkpoint checkpoints/CHK-202701020820.yaml --dry-run
+python -m engineering_docs checkpoint checkpoints/CHK-202701020820.yaml --apply
+make -f Makefile.engineering validate test docs check
+git diff
+```
+
+Dry run is the default and never writes record files. The explicit `--apply`
+flag runs all checks again and writes only the affected records. The checkpoint
+file itself is never changed. Review items are listed but never applied.
+The importer supports exactly these operation shapes:
+
+```yaml
+format: engineering-checkpoint/v1
+project: gpu-chef
+operations:
+  - op: replace
+    id: US-1204
+    field: status
+    expected: open
+    value: in_progress
+  - op: append_unique
+    id: US-1204
+    field: links
+    value:
+      relation: relates_to
+      target: SP-1201
+review: []
+```
+
+`create` accepts a complete schema-valid record under `record`.
+`append_unique` supports sources, links, requirements and
+implementation_attempts; an absent optional list is initialized.
+Existing field values must match `expected` exactly after YAML parsing.
+No force override exists. Checkpoint project IDs are compared ignoring case,
+hyphens and underscores (GPUCHEF matches gpu-chef).
+
+The entire resulting Store is validated before any write. Individual file
+replacements are atomic with rollback attempted for ordinary write errors;
+this is not a crash-proof multi-file filesystem transaction. Keep a Git
+checkpoint and avoid editing the project concurrently during application.
+Touched records are serialized with PyYAML (original comments and formatting
+are not preserved). Other records are not rewritten. Do not put sensitive
+raw chat exports in a public Git repository.
