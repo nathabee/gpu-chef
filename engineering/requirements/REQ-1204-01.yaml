@@ -1,0 +1,6 @@
+id: REQ-1204-01
+type: requirement
+title: Detect usable second SATA port
+story: US-1204
+description: Identify the port as implemented and usable, if supported by platform.
+status: proposed

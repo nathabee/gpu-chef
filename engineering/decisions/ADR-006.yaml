@@ -1,0 +1,7 @@
+id: ADR-006
+type: decision
+title: Distinguish hypotheses from findings
+status: proposed
+description: An observation, hypothesis and confirmed causal conclusion are different.
+sources:
+- EV-0008

@@ -1,0 +1,9 @@
+id: US-0202
+type: story
+title: Disassemble proprietary kernel binary
+epic: EP-02
+status: in_progress
+description: Use objdump and other analysis tools to inspect nv-kernel.o_binary; observed symbols include
+  _nv007556rm and _nv007561rm. No function semantics are proven by the names alone.
+sources:
+- EV-0005

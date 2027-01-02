@@ -1,0 +1,5 @@
+id: US-0104
+type: story
+title: Support Secure Boot and module signing
+epic: EP-01
+status: done

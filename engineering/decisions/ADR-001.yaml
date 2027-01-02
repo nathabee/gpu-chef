@@ -1,0 +1,8 @@
+id: ADR-001
+type: decision
+title: YAML is structured project SSOT
+status: proposed
+description: YAML is authoritative for structured project data; raw source files, logs and measurements
+  are referenced primary evidence.
+sources:
+- EV-0008

@@ -1,0 +1,14 @@
+id: US-1204
+type: story
+title: Make second SATA port detectable
+epic: EP-12
+status: open
+description: Investigate why AHCI exposes only port 0 and port 1 appears as DUMMY; establish feasibility
+  before changing firmware or driver behavior.
+links:
+- relation: relates_to
+  target: EP-13
+- relation: relates_to
+  target: BUG-1201
+sources:
+- EV-0004

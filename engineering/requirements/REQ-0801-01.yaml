@@ -1,0 +1,6 @@
+id: REQ-0801-01
+type: requirement
+title: Record Intel baseline
+story: US-0801
+description: Record renderer, glmark2 version, resolution and measured scores.
+status: proposed

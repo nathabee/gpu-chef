@@ -1,0 +1,5 @@
+id: US-0701
+type: story
+title: Boot reliably with Intel GPU
+epic: EP-07
+status: done

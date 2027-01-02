@@ -1,0 +1,12 @@
+id: SP-0401
+type: investigation
+title: Investigate causes of apparent missing reclocking
+epic: EP-04
+status: open
+description: Compare measured clocks, VBIOS states and clock implementation before attributing performance
+  anomaly.
+links:
+- relation: relates_to
+  target: BUG-0401
+- relation: relates_to
+  target: BUG-0801

@@ -1,0 +1,5 @@
+id: US-1305
+type: story
+title: Compare hardware initialization across kernels
+epic: EP-13
+status: in_progress

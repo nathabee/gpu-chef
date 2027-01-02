@@ -1,0 +1,5 @@
+id: EP-06
+type: epic
+title: Dynamic Power Management
+initiative: INIT-02
+description: Select supported performance states safely according to load and thermal constraints.

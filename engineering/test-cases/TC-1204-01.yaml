@@ -1,0 +1,7 @@
+id: TC-1204-01
+type: test_case
+title: Inspect AHCI port configuration
+requirements:
+- REQ-1204-01
+procedure: Read controller and kernel enumeration on the test device.
+expected: Second port detected and not a dummy port.

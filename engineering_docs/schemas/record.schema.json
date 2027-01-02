@@ -1,0 +1,1054 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^INIT-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "initiative"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "initiative",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EP-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "epic"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "initiative": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "epic",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^US-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "story"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "epic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "open",
+            "in_progress",
+            "blocked",
+            "done",
+            "superseded",
+            "proposed",
+            "accepted",
+            "rejected",
+            "closed"
+          ]
+        },
+        "implementation_attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "successful",
+                  "abandoned",
+                  "in_progress",
+                  "failed"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destination": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "method",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "story",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^REQ-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "requirement"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected",
+            "superseded"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "epic",
+        "status",
+        "classification",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BUG-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "defect"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "epic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "open",
+            "in_progress",
+            "blocked",
+            "done",
+            "superseded",
+            "proposed",
+            "accepted",
+            "rejected",
+            "closed"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "observed_anomaly",
+            "confirmed_bug",
+            "security_limitation",
+            "capability_gap",
+            "performance_anomaly",
+            "hardware_limitation"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "epic",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^SP-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "investigation"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "epic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "open",
+            "in_progress",
+            "blocked",
+            "done",
+            "superseded",
+            "proposed",
+            "accepted",
+            "rejected",
+            "closed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "requirements",
+        "procedure",
+        "expected"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TC-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "test_case"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "procedure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "test",
+        "outcome",
+        "description",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TR-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "test_result"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "test": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "observed",
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "facts": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "facts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^HW-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "hardware"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "facts": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "hardware",
+        "facts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BLD-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "build"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "hardware": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ADR-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "decision"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected",
+            "superseded"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "date",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EVT-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "event"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "source_kind",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EV-[0-9]+(?:-[0-9]+)*$"
+        },
+        "type": {
+          "const": "evidence"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relation": {
+                "enum": [
+                  "depends_on",
+                  "blocked_by",
+                  "relates_to",
+                  "superseded_by",
+                  "discovered_by",
+                  "fixed_by",
+                  "implemented_by",
+                  "evidenced_by"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "relation",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "source_kind": {
+          "enum": [
+            "conversation",
+            "artifact",
+            "manual_observation"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

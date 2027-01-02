@@ -1,0 +1,6 @@
+id: REQ-1101-02
+type: requirement
+title: Backup is accessible
+story: US-1101
+description: Verify representative saved files can be opened; scope and integrity evidence still needed.
+status: proposed

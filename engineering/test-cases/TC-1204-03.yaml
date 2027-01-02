@@ -1,0 +1,7 @@
+id: TC-1204-03
+type: test_case
+title: Read SMART information
+requirements:
+- REQ-1204-02
+procedure: Read SMART information where controller and drive support it.
+expected: Actual HDD health information is accessible if supported.

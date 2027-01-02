@@ -1,0 +1,12 @@
+id: US-0703
+type: story
+title: Shut down without hangs
+epic: EP-07
+status: in_progress
+description: 'Historical workaround: blacklist Nouveau to allow shutdown. A custom kernel subsequently
+  allows both GPUs to render; full regression validation remains pending.'
+links:
+- relation: relates_to
+  target: BUG-0701
+sources:
+- EV-0003

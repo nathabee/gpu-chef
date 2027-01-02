@@ -1,0 +1,6 @@
+id: REQ-0704-01
+type: requirement
+title: Reboot completes normally
+story: US-0704
+description: Reboot succeeds with specified GPU configuration and build.
+status: proposed

@@ -1,0 +1,7 @@
+id: ADR-012
+type: decision
+title: Separate verification from work status
+status: proposed
+description: Done does not imply verified; acceptance is based on linked test results with evidence.
+sources:
+- EV-0008

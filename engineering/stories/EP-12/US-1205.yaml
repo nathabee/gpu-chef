@@ -1,0 +1,10 @@
+id: US-1205
+type: story
+title: Detect HDD in caddy
+epic: EP-12
+status: blocked
+links:
+- relation: depends_on
+  target: US-1204
+- relation: blocked_by
+  target: BUG-1201

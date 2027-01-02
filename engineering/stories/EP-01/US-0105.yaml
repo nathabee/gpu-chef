@@ -1,0 +1,9 @@
+id: US-0105
+type: story
+title: Archive Build 004 reference
+epic: EP-01
+status: done
+description: Build 004 is immutable; subsequent experiments must use separate builds.
+links:
+- relation: relates_to
+  target: BLD-004

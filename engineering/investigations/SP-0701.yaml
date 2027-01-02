@@ -1,0 +1,11 @@
+id: SP-0701
+type: investigation
+title: Investigate GPU shutdown and MMIO anomalies
+epic: EP-07
+status: open
+description: Compare boot logs, driver configurations and known-good behavior.
+links:
+- relation: relates_to
+  target: BUG-0701
+- relation: relates_to
+  target: BUG-0702

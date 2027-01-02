@@ -1,0 +1,12 @@
+id: US-0403
+type: story
+title: Change GPU clock in a controlled manner
+epic: EP-04
+status: planned
+links:
+- relation: depends_on
+  target: US-0301
+- relation: depends_on
+  target: US-0401
+- relation: depends_on
+  target: US-0402

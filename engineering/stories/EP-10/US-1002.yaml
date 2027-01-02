@@ -1,0 +1,9 @@
+id: US-1002
+type: story
+title: Replace 750 GB HDD with 480 GB SSD
+epic: EP-10
+status: done
+description: Replace the original 750 GB HDD with the Acer SA100 480 GB SSD. Replacement and Linux boot
+  succeeded; separate performance comparison is still pending.
+sources:
+- EV-0001

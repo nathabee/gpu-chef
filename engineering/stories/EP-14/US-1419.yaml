@@ -1,0 +1,5 @@
+id: US-1419
+type: story
+title: Integrate GitHub Actions
+epic: EP-14
+status: in_progress

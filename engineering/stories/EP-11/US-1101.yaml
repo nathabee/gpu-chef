@@ -1,0 +1,16 @@
+id: US-1101
+type: story
+title: Back up existing Windows data
+epic: EP-11
+status: done
+description: Preserve personal Windows data before migration. Backup completed using external SD card
+  and local Linux PC directory ubuntu-sav. SFTP was attempted but abandoned due to instability.
+sources:
+- EV-0002
+implementation_attempts:
+- method: SFTP
+  status: abandoned
+  reason: Unstable connection
+- method: External SD card
+  status: successful
+  destination: ubuntu-sav

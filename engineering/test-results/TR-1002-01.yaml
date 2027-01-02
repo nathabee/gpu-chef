@@ -1,0 +1,8 @@
+id: TR-1002-01
+type: test_result
+title: SSD installation and Linux boot reported successful
+test: TC-1002-01
+outcome: observed
+description: SSD installation and Linux boot reported successful; boot artifact unavailable.
+sources:
+- EV-0001

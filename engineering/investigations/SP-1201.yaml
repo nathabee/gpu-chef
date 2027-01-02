@@ -1,0 +1,9 @@
+id: SP-1201
+type: investigation
+title: Analyze AHCI port-implemented register
+epic: EP-12
+status: open
+description: Compare reported configuration and driver interpretation.
+links:
+- relation: relates_to
+  target: BUG-1201

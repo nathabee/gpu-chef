@@ -1,0 +1,8 @@
+id: TR-1103-01
+type: test_result
+title: Automatic installer partitioning and installation successful by user report.
+test: TC-1103-01
+outcome: observed
+description: Automatic installer partitioning and installation successful by user report.
+sources:
+- EV-0002

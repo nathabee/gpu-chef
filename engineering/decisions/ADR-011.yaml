@@ -1,0 +1,7 @@
+id: ADR-011
+type: decision
+title: Preserve history
+status: proposed
+description: Document rejected attempts, historical observations and superseded records.
+sources:
+- EV-0008

@@ -1,0 +1,7 @@
+schema_version: 1
+id: GPUCHEF
+title: GPUChef Engineering
+description: Extend the useful life of the HP test laptop and improve Linux driver
+  diagnostics, stability and performance. Historical records are reconstructed from
+  project conversations; verify them against original artifacts.
+as_of: '2027-01-02'

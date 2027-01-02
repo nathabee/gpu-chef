@@ -1,0 +1,10 @@
+id: EVT-001
+type: event
+title: Backup and migration preparation
+date: '2026-12-19'
+description: Windows data preservation commenced; exact completion date not verified.
+sources:
+- EV-0002
+links:
+- relation: relates_to
+  target: US-1101

@@ -1,0 +1,5 @@
+id: EP-08
+type: epic
+title: Performance & Regression Testing
+initiative: INIT-02
+description: Measure performance and prevent regressions using reproducible tests.

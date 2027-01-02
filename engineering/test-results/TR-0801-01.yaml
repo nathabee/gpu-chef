@@ -1,0 +1,19 @@
+id: TR-0801-01
+type: test_result
+title: Intel HD 4400 historical benchmark
+test: TC-0801-01
+build: BLD-004
+outcome: observed
+description: Historical reported measurements; not a new formally verified acceptance test.
+facts:
+  renderer: Intel HD 4400
+  benchmark: glmark2 2023.01
+  mode: offscreen
+  resolution: 1280x720
+  configuration: gpu-manager masked (baseline recap)
+  scores:
+  - 954
+  - 993
+  - 974
+sources:
+- EV-0006

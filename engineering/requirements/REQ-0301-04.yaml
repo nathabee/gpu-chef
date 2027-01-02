@@ -1,0 +1,6 @@
+id: REQ-0301-04
+type: requirement
+title: Read-only diagnostics
+story: US-0301
+description: Diagnostic measurement must not write GPU configuration registers.
+status: proposed

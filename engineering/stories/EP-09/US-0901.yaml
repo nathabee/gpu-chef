@@ -1,0 +1,5 @@
+id: US-0901
+type: story
+title: Run local AI model on CPU
+epic: EP-09
+status: planned

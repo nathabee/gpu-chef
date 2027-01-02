@@ -1,0 +1,5 @@
+id: US-0107
+type: story
+title: Validate ABI and symbol compatibility
+epic: EP-01
+status: in_progress

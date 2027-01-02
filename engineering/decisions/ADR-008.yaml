@@ -1,0 +1,7 @@
+id: ADR-008
+type: decision
+title: Shared machine/human data model
+status: proposed
+description: People and AI agents work against the same authoritative records.
+sources:
+- EV-0008

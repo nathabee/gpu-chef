@@ -1,0 +1,6 @@
+id: EP-12
+type: epic
+title: SATA & Storage Controller
+initiative: INIT-01
+description: Investigate the unavailable second SATA port and enable the desired storage configuration
+  if feasible.

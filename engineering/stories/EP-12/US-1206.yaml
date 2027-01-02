@@ -1,0 +1,8 @@
+id: US-1206
+type: story
+title: Enable concurrent SSD and HDD operation
+epic: EP-12
+status: blocked
+links:
+- relation: depends_on
+  target: US-1205

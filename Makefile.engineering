@@ -1,0 +1,11 @@
+# Use: make -f Makefile.engineering docs
+PYTHON ?= python3
+.PHONY: validate docs check test
+validate:
+	$(PYTHON) -m engineering_docs validate
+docs:
+	$(PYTHON) -m engineering_docs generate
+check:
+	$(PYTHON) -m engineering_docs check
+test:
+	$(PYTHON) -m unittest discover -s tests/engineering_docs -v

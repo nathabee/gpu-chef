@@ -1,0 +1,6 @@
+id: REQ-1101-01
+type: requirement
+title: Preserve personal Windows data
+story: US-1101
+description: Backup exists on local PC.
+status: proposed

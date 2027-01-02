@@ -1,0 +1,14 @@
+id: EVT-007
+type: event
+title: Engineering SSOT design
+date: '2027-01-02'
+description: Agile hierarchy, generated Markdown, and backup correction discussed.
+sources:
+- EV-0008
+links:
+- relation: relates_to
+  target: EP-14
+- relation: relates_to
+  target: US-1101
+- relation: relates_to
+  target: US-1103

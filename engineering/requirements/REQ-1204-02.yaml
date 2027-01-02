@@ -1,0 +1,6 @@
+id: REQ-1204-02
+type: requirement
+title: Detect attached HDD
+story: US-1204
+description: Secondary disk is visible to the OS without disrupting the primary disk.
+status: proposed

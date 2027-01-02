@@ -1,0 +1,9 @@
+id: SP-1206
+type: investigation
+title: Compare original DVD drive behavior
+epic: EP-12
+status: open
+description: Test whether the original drive is detected under the same conditions.
+links:
+- relation: relates_to
+  target: BUG-1201

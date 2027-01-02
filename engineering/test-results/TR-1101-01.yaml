@@ -1,0 +1,8 @@
+id: TR-1101-01
+type: test_result
+title: Backup completed by SD card
+test: TC-1101-01
+outcome: observed
+description: Backup completed by SD card; formal file integrity verification not supplied.
+sources:
+- EV-0002

@@ -1,0 +1,5 @@
+id: EP-03
+type: epic
+title: GPU Diagnostics
+initiative: INIT-02
+description: Observe hardware state without changing it.

@@ -1,0 +1,6 @@
+id: EV-0002
+type: evidence
+title: User correction on 2027-01-02
+source_kind: conversation
+description: Backup via external SD card to local PC ubuntu-sav; unstable SFTP abandoned; automatic partitioning
+  by ISO installer. Direct user statement; no backup manifest supplied.

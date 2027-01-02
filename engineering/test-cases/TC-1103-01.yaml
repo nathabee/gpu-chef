@@ -1,0 +1,8 @@
+id: TC-1103-01
+type: test_case
+title: Verify installed Xubuntu and partitions
+requirements:
+- REQ-1103-01
+- REQ-1103-02
+procedure: Boot without USB and inspect lsblk and mount information.
+expected: Expected OS boots with usable root and EFI partitions.

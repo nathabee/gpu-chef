@@ -1,0 +1,6 @@
+id: EV-0003
+type: evidence
+title: Kernel and stability history
+source_kind: conversation
+description: 'Conversation recap: original Nouveau ACPI/MMIO faults and shutdown hang; module blacklist
+  workaround; custom Build 004 dual GPU rendering and PRIME. No complete regression run supplied.'

@@ -1,0 +1,10 @@
+id: US-1004
+type: story
+title: Reuse original HDD as secondary storage
+epic: EP-10
+status: blocked
+links:
+- relation: depends_on
+  target: US-1003
+- relation: blocked_by
+  target: BUG-1202

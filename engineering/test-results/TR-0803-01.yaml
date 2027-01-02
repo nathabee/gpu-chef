@@ -1,0 +1,18 @@
+id: TR-0803-01
+type: test_result
+title: llvmpipe historical benchmark
+test: TC-0803-01
+build: BLD-004
+outcome: observed
+description: Historical reported measurements; not a new formally verified acceptance test.
+facts:
+  renderer: llvmpipe
+  benchmark: glmark2 2023.01
+  mode: offscreen
+  resolution: 1280x720
+  configuration: software rendering
+  scores:
+  - 147
+  - 132
+sources:
+- EV-0006

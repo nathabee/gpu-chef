@@ -1,0 +1,6 @@
+id: REQ-1204-04
+type: requirement
+title: No new storage errors
+story: US-1204
+description: No additional ATA or I/O errors during defined non-destructive tests.
+status: proposed

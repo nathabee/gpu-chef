@@ -1,0 +1,6 @@
+id: EP-14
+type: epic
+title: Agile Engineering, SSOT & Docs as Code
+initiative: INIT-03
+description: Maintain versioned, machine-readable project records and generate human-readable documentation
+  with tests and traceability.

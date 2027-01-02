@@ -1,0 +1,7 @@
+id: TC-0801-01
+type: test_case
+title: Intel rendering baseline
+requirements:
+- REQ-0801-01
+procedure: Run glmark2 offscreen 1280x720 with Intel renderer.
+expected: Renderer/version/settings and scores recorded.

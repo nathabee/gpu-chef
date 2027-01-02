@@ -1,0 +1,6 @@
+id: EV-0005
+type: evidence
+title: Reverse engineering history
+source_kind: conversation
+description: Conversation excerpt from objdump of NVIDIA 390.157 nv-kernel.o_binary, including symbols
+  _nv007556rm and _nv007561rm. No semantic classification established.

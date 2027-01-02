@@ -1,0 +1,7 @@
+id: TC-0301-04
+type: test_case
+title: Inspect diagnostic register access
+requirements:
+- REQ-0301-04
+procedure: Review implementation and use suitable non-invasive trace or instrumentation.
+expected: No GPU configuration register writes attributable to diagnostic operation.

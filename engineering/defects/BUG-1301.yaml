@@ -1,0 +1,13 @@
+id: BUG-1301
+type: defect
+title: ACPI errors during boot
+epic: EP-13
+status: open
+classification: observed_anomaly
+description: _BCL AE_NOT_FOUND and CreateField length zero AE_AML_OPERAND_VALUE were reported; common
+  cause with SATA is not established.
+sources:
+- EV-0003
+links:
+- relation: relates_to
+  target: US-1303

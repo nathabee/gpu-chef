@@ -1,0 +1,13 @@
+id: BUG-0401
+type: defect
+title: GPU reclocking not available or demonstrated
+epic: EP-04
+status: open
+classification: capability_gap
+description: No controlled GF117 clock transition demonstrated. Root cause and hardware support remain
+  to be established.
+sources:
+- EV-0007
+links:
+- relation: relates_to
+  target: US-0403

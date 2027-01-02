@@ -1,0 +1,10 @@
+id: US-0602
+type: story
+title: Select P-state automatically
+epic: EP-06
+status: planned
+links:
+- relation: depends_on
+  target: US-0403
+- relation: depends_on
+  target: US-0601

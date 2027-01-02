@@ -1,0 +1,7 @@
+id: TC-0803-01
+type: test_case
+title: Software rendering baseline
+requirements:
+- REQ-0803-01
+procedure: Run glmark2 offscreen 1280x720 with llvmpipe.
+expected: Renderer/version/settings and scores recorded.

@@ -1,0 +1,6 @@
+id: US-1417
+type: story
+title: Generate HTML dashboard
+epic: EP-14
+status: planned
+description: Future HTML view; Markdown is the first delivery.

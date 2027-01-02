@@ -1,0 +1,5 @@
+id: US-0908
+type: story
+title: Validate AI findings against hardware measurements
+epic: EP-09
+status: planned

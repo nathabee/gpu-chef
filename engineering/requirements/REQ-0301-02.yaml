@@ -1,0 +1,6 @@
+id: REQ-0301-02
+type: requirement
+title: Measure actual frequency
+story: US-0301
+description: Compare actual clock with independently justified reference and define tolerance before running.
+status: proposed

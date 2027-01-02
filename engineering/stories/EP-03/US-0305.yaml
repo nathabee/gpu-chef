@@ -1,0 +1,5 @@
+id: US-0305
+type: story
+title: Determine PCIe link speed and width
+epic: EP-03
+status: done

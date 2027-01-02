@@ -1,0 +1,9 @@
+id: TC-1204-05
+type: test_case
+title: Storage reboot and shutdown regression
+requirements:
+- REQ-1204-03
+- REQ-0703-01
+- REQ-0704-01
+procedure: Repeat reboot and shutdown with both devices installed.
+expected: Both operations complete and primary SSD remains accessible.

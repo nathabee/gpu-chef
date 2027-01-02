@@ -1,0 +1,7 @@
+id: TC-0703-01
+type: test_case
+title: Shutdown regression
+requirements:
+- REQ-0703-01
+procedure: Record build, GPU mode and configuration; shut down.
+expected: No hang or forced power-off.

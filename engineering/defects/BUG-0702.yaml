@@ -1,0 +1,13 @@
+id: BUG-0702
+type: defect
+title: Nouveau PRIVRING MMIO faults
+epic: EP-07
+status: open
+classification: observed_anomaly
+description: Reported MMIO faults include 6013d4/17e8dc/17ea44; investigate before treating all as driver
+  defects.
+sources:
+- EV-0003
+links:
+- relation: relates_to
+  target: US-0706

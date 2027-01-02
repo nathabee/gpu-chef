@@ -1,0 +1,9 @@
+id: SP-1202
+type: investigation
+title: Investigate BIOS storage configuration
+epic: EP-12
+status: open
+description: Inspect current firmware settings without assuming port can be enabled.
+links:
+- relation: relates_to
+  target: BUG-1201

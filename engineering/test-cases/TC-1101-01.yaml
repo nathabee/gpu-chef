@@ -1,0 +1,8 @@
+id: TC-1101-01
+type: test_case
+title: Check local backup
+requirements:
+- REQ-1101-01
+- REQ-1101-02
+procedure: Inspect backup inventory and open representative files; record evidence.
+expected: Backup exists and sampled files open.

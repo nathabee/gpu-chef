@@ -1,0 +1,9 @@
+id: SP-1203
+type: investigation
+title: Compare older Linux kernels
+epic: EP-12
+status: open
+description: Compare detection with a known-good reference if available.
+links:
+- relation: relates_to
+  target: BUG-1201

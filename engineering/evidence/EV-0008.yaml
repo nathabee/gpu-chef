@@ -1,0 +1,6 @@
+id: EV-0008
+type: evidence
+title: Engineering design discussion
+source_kind: conversation
+description: Proposed epic hierarchy, SSOT, docs-as-code, validation and relationship model agreed direction
+  in conversation; implementation status requires review after applying patch.

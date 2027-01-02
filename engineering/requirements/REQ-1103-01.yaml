@@ -1,0 +1,6 @@
+id: REQ-1103-01
+type: requirement
+title: Boot installed Xubuntu
+story: US-1103
+description: Boot Linux without installation USB.
+status: proposed

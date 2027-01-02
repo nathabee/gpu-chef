@@ -1,0 +1,5 @@
+id: EP-05
+type: epic
+title: VRAM Reclocking
+initiative: INIT-02
+description: Investigate and enable safe DDR3 memory clock transitions.

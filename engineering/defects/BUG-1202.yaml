@@ -1,0 +1,12 @@
+id: BUG-1202
+type: defect
+title: Secondary HDD not detected
+epic: EP-12
+status: open
+classification: observed_anomaly
+description: Secondary storage goal is blocked; caddy/drive/port must be isolated.
+sources:
+- EV-0004
+links:
+- relation: relates_to
+  target: US-1205

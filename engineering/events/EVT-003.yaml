@@ -1,0 +1,14 @@
+id: EVT-003
+type: event
+title: GPU stability problems investigated
+date: '2026-12-27'
+description: ACPI/MMIO anomalies; Nouveau blacklist workaround.
+sources:
+- EV-0003
+links:
+- relation: relates_to
+  target: BUG-0701
+- relation: relates_to
+  target: BUG-0702
+- relation: relates_to
+  target: BUG-1301

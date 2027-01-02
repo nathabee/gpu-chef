@@ -1,0 +1,6 @@
+id: REQ-0803-01
+type: requirement
+title: Record software baseline
+story: US-0803
+description: Record renderer, glmark2 version, resolution and scores.
+status: proposed

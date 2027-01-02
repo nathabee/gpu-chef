@@ -1,0 +1,7 @@
+id: ADR-009
+type: decision
+title: Reproducible output
+status: proposed
+description: Same input and generator version yield identical Markdown bytes.
+sources:
+- EV-0008

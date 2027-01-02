@@ -1,0 +1,7 @@
+id: ADR-004
+type: decision
+title: Explicit ID relationships
+status: proposed
+description: Store direct semantic links, calculate reverse relationships instead of duplicating them.
+sources:
+- EV-0008

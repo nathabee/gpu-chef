@@ -1,0 +1,5 @@
+id: EP-01
+type: epic
+title: Kernel & Build Infrastructure
+initiative: INIT-02
+description: Reproducible, signed kernel and module builds.

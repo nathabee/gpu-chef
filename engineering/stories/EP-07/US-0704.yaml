@@ -1,0 +1,12 @@
+id: US-0704
+type: story
+title: Reboot without hangs
+epic: EP-07
+status: in_progress
+description: User reports reboot crash addressed in part; repeat tests on the exact build and configurations
+  are still required.
+links:
+- relation: relates_to
+  target: BUG-0701
+sources:
+- EV-0003

@@ -1,0 +1,5 @@
+id: US-1307
+type: story
+title: Isolate firmware, hardware and driver causes
+epic: EP-13
+status: open

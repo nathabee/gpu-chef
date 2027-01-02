@@ -1,0 +1,7 @@
+id: TC-1204-02
+type: test_case
+title: Detect HDD with caddy
+requirements:
+- REQ-1204-02
+procedure: Connect compatible device while powered off; inspect lsblk after boot.
+expected: Secondary disk appears with expected identity.

@@ -1,0 +1,8 @@
+id: TR-1204-01
+type: test_result
+title: Historical port enumeration AHCI mask 0x1, ata2 DUMMY
+test: TC-1204-01
+outcome: observed
+description: Historical port enumeration AHCI mask 0x1, ata2 DUMMY; second port not available.
+sources:
+- EV-0004

@@ -1,0 +1,8 @@
+id: TC-1204-04
+type: test_case
+title: Validate both drives
+requirements:
+- REQ-1204-03
+- REQ-1204-04
+procedure: Perform non-destructive reads from both drives and inspect kernel logs.
+expected: Both disks remain usable; no new ATA/I/O errors.

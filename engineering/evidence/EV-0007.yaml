@@ -1,0 +1,6 @@
+id: EV-0007
+type: evidence
+title: Build 004 technical history
+source_kind: conversation
+description: Conversation recap of kernel version, upstream reference, hardware, signing, diagnostics
+  and lockdown. Commit abbreviations are not full verified hashes.

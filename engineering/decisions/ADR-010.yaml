@@ -1,0 +1,7 @@
+id: ADR-010
+type: decision
+title: Git versioning
+status: proposed
+description: Version sources and templates; generated views can be committed after generation.
+sources:
+- EV-0008

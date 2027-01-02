@@ -1,0 +1,8 @@
+id: EV-0006
+type: evidence
+title: Build 004 benchmark history
+source_kind: conversation
+description: Conversation recap of glmark2 2023.01 offscreen benchmark measurements,
+  including Intel, NVIDIA with gpu-manager masked/unmasked, and software rendering.
+  Score lists and settings are recorded in linked test-result entries. Original raw
+  logs not attached.

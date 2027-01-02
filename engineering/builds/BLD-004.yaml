@@ -1,0 +1,20 @@
+id: BLD-004
+type: build
+title: GPUChef Build 004
+description: Immutable custom kernel reference; do not overwrite.
+hardware: HW-0001
+facts:
+  kernel: 7.0.0-999-generic
+  package_version: 7.0.0-999.61~24.04.1
+  upstream_ref: hwe-7.0-next--2026.12.28-1--auto
+  upstream_commit_abbrev: 020e2c62
+  gpuchef_commit_abbrev: 51512a652b
+  branch: gpuchef-test-7.0.0-61
+  compiler: GCC 13.3.0
+  nouveau_config: CONFIG_DRM_NOUVEAU=m
+  secure_boot: active
+  gpu_manager_baseline: masked
+  mesa: 25.2.8
+  nouveau_drm: 1.4.2
+sources:
+- EV-0007

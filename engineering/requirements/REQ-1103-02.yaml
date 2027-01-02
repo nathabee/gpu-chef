@@ -1,0 +1,6 @@
+id: REQ-1103-02
+type: requirement
+title: Installer creates usable SSD partitions
+story: US-1103
+description: Installer automatically creates a bootable partition layout.
+status: proposed

@@ -1,0 +1,15 @@
+id: EVT-006
+type: event
+title: SATA and NVIDIA investigations ongoing
+date: '2027-01-01'
+description: Reported second SATA port unavailable; ongoing NVIDIA proprietary binary analysis. Date represents
+  discussion, not exact discovery date.
+sources:
+- EV-0005
+links:
+- relation: relates_to
+  target: BUG-1201
+- relation: relates_to
+  target: SP-0201
+- relation: relates_to
+  target: BUG-0401

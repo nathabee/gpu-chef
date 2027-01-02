@@ -1,0 +1,13 @@
+id: SP-1301
+type: investigation
+title: Investigate possible shared platform initialization issue
+epic: EP-13
+status: open
+description: 'Hypothesis: SATA and GPU initialization may be related. No causal link established.'
+links:
+- relation: relates_to
+  target: BUG-1201
+- relation: relates_to
+  target: BUG-1301
+- relation: relates_to
+  target: BUG-0702

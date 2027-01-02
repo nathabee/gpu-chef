@@ -1,0 +1,5 @@
+id: US-1304
+type: story
+title: Investigate PCI configuration registers
+epic: EP-13
+status: in_progress

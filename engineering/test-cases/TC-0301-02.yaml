@@ -1,0 +1,7 @@
+id: TC-0301-02
+type: test_case
+title: Measure clock under load
+requirements:
+- REQ-0301-03
+procedure: Collect clock during defined rendering workload.
+expected: A valid MHz value is reported under load.

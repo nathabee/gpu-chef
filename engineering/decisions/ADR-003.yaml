@@ -1,0 +1,7 @@
+id: ADR-003
+type: decision
+title: Stable unique IDs
+status: proposed
+description: IDs survive renames and supersession; never silently reuse retired IDs.
+sources:
+- EV-0008

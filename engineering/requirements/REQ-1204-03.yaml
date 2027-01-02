@@ -1,0 +1,6 @@
+id: REQ-1204-03
+type: requirement
+title: Preserve SSD functionality
+story: US-1204
+description: Existing SSD stays usable with second device connected.
+status: proposed

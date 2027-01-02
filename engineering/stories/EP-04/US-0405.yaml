@@ -1,0 +1,5 @@
+id: US-0405
+type: story
+title: Reject unsupported clock requests
+epic: EP-04
+status: planned

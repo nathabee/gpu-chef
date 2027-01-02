@@ -1,0 +1,6 @@
+id: REQ-1002-01
+type: requirement
+title: Replacement SSD recognized and usable
+story: US-1002
+description: OS can boot from replacement SSD.
+status: proposed

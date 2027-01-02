@@ -1,0 +1,7 @@
+id: TC-0802-01
+type: test_case
+title: NVIDIA rendering baseline
+requirements:
+- REQ-0802-01
+procedure: Run glmark2 offscreen 1280x720 with PRIME NVIDIA renderer; record gpu-manager setting.
+expected: Renderer/version/settings and scores recorded.

@@ -1,0 +1,13 @@
+id: BUG-0301
+type: defect
+title: P-state diagnostics limited by lockdown
+epic: EP-03
+status: open
+classification: security_limitation
+description: debugfs pstate reads unavailable under Secure Boot lockdown; do not bypass protections merely
+  to collect data.
+sources:
+- EV-0007
+links:
+- relation: relates_to
+  target: US-0307

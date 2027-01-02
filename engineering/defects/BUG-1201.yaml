@@ -1,0 +1,13 @@
+id: BUG-1201
+type: defect
+title: Second SATA port reported as DUMMY
+epic: EP-12
+status: open
+classification: observed_anomaly
+description: AHCI Ports Implemented mask is 0x1; ata2 is DUMMY. Whether hardware, firmware, configuration
+  or driver is responsible is unresolved.
+sources:
+- EV-0004
+links:
+- relation: relates_to
+  target: US-1204

@@ -1,0 +1,9 @@
+id: US-1103
+type: story
+title: Install Xubuntu 24.04 LTS
+epic: EP-11
+status: done
+description: Install Xubuntu from bootable ISO. SSD partitioning was performed automatically by the installer,
+  not manually.
+sources:
+- EV-0002

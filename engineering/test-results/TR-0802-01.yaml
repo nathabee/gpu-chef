@@ -1,0 +1,19 @@
+id: TR-0802-01
+type: test_result
+title: NVIDIA 820M historical benchmark
+test: TC-0802-01
+build: BLD-004
+outcome: observed
+description: Historical reported measurements; not a new formally verified acceptance test.
+facts:
+  renderer: NVIDIA 820M
+  benchmark: glmark2 2023.01
+  mode: offscreen
+  resolution: 1280x720
+  configuration: gpu-manager masked
+  scores:
+  - 402
+  - 409
+  - 393
+sources:
+- EV-0006

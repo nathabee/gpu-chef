@@ -1,0 +1,5 @@
+id: EP-04
+type: epic
+title: GPU Core Reclocking
+initiative: INIT-02
+description: Enable safe, controlled GPU clock transitions.

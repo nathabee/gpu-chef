@@ -1,0 +1,6 @@
+id: REQ-0301-03
+type: requirement
+title: Support idle and load measurements
+story: US-0301
+description: Frequency can be collected in idle and under a specified workload.
+status: proposed

@@ -1,0 +1,12 @@
+id: SP-0201
+type: investigation
+title: Identify semantics of two NVIDIA RM functions
+epic: EP-02
+status: open
+description: Analyze call sites and data flow for _nv007556rm and _nv007561rm; document confidence and
+  evidence.
+links:
+- relation: relates_to
+  target: US-0202
+- relation: relates_to
+  target: US-0206

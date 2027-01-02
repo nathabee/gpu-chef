@@ -1,0 +1,9 @@
+id: TR-0703-01
+type: test_result
+title: Historical shutdown hang with Nouveau and successful blacklist workaround
+test: TC-0703-01
+outcome: observed
+description: Historical shutdown hang with Nouveau and successful blacklist workaround; exact full result
+  matrix missing.
+sources:
+- EV-0003

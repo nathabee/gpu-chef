@@ -1,0 +1,5 @@
+id: EP-02
+type: epic
+title: NVIDIA Reverse Engineering
+initiative: INIT-02
+description: Evidence-based analysis of the proprietary driver and comparison with Nouveau.

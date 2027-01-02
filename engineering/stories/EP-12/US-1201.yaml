@@ -1,0 +1,5 @@
+id: US-1201
+type: story
+title: Identify SATA controller
+epic: EP-12
+status: done

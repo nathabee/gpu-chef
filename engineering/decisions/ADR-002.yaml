@@ -1,0 +1,7 @@
+id: ADR-002
+type: decision
+title: Generated Markdown is read-only
+status: proposed
+description: Regenerate human views; never edit generated Markdown directly.
+sources:
+- EV-0008

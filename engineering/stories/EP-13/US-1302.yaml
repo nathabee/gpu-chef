@@ -1,0 +1,5 @@
+id: US-1302
+type: story
+title: Extract and document ACPI tables
+epic: EP-13
+status: open

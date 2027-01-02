@@ -1,0 +1,6 @@
+id: REQ-0301-01
+type: requirement
+title: Report GPU core frequency
+story: US-0301
+description: Report frequency in MHz.
+status: proposed

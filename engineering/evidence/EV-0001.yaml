@@ -1,0 +1,6 @@
+id: EV-0001
+type: evidence
+title: Hardware and migration history
+source_kind: conversation
+description: Reconstructed from GPUChef and laptop project conversation context, including successful
+  HDD-to-SSD replacement and Linux installation. Original logs not included.

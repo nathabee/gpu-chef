@@ -1,0 +1,6 @@
+id: EV-0004
+type: evidence
+title: SATA diagnostic observation
+source_kind: conversation
+description: 'Conversation recap: AHCI 0000:00:1f.2, 1/2 ports, mask 0x1, ata1 6.0 Gb/s, ata2 DUMMY. No
+  original dmesg attachment supplied.'

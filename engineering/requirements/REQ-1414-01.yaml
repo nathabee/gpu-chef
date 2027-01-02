@@ -1,0 +1,6 @@
+id: REQ-1414-01
+type: requirement
+title: Generate overview from YAML
+story: US-1414
+description: Generated overview lists all epics and stories with current work status.
+status: proposed

@@ -1,0 +1,5 @@
+id: EP-07
+type: epic
+title: Stability & Compatibility
+initiative: INIT-02
+description: Maintain boot, shutdown, reboot, suspend and PRIME functionality.

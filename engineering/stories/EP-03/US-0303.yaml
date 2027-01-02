@@ -1,0 +1,5 @@
+id: US-0303
+type: story
+title: Extract VBIOS P-state tables
+epic: EP-03
+status: open

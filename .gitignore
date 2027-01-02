@@ -18,6 +18,23 @@
 !/nouveau/tests/
 !/nouveau/config/
 
+
+# Engineering Docs as Code
+!/engineering/
+!/engineering_docs/
+!/tests/
+!/.github/
+!/Makefile.engineering
+!/requirements-engineering.txt
+!/README.engineering.md
+
+# Python generated artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+
 # External reference documents
 /docs/*.pdf
 

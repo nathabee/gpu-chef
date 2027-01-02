@@ -1,0 +1,12 @@
+id: US-0504
+type: story
+title: Change VRAM clock in a controlled manner
+epic: EP-05
+status: planned
+links:
+- relation: depends_on
+  target: US-0302
+- relation: depends_on
+  target: US-0502
+- relation: depends_on
+  target: US-0503

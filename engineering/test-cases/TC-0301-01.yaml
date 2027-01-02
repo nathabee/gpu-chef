@@ -1,0 +1,8 @@
+id: TC-0301-01
+type: test_case
+title: Measure idle clock
+requirements:
+- REQ-0301-01
+- REQ-0301-03
+procedure: Collect clock at idle using documented read method.
+expected: A valid MHz value is reported.

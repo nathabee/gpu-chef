@@ -1,0 +1,9 @@
+id: SP-1204
+type: investigation
+title: Review AHCI driver and platform quirks
+epic: EP-12
+status: open
+description: Find documented platform-specific behavior before proposing modifications.
+links:
+- relation: relates_to
+  target: BUG-1201

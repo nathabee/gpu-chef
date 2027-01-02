@@ -1,0 +1,5 @@
+id: US-1106
+type: story
+title: Validate boot, reboot and shutdown
+epic: EP-11
+status: in_progress

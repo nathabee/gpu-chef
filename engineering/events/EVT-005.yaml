@@ -1,0 +1,15 @@
+id: EVT-005
+type: event
+title: Custom kernel reference and diagnostics
+date: '2026-12-30'
+description: Build 004 reference; benchmark and diagnostic work in progress. Exact build and measurement
+  dates not verified.
+sources:
+- EV-0007
+links:
+- relation: relates_to
+  target: BLD-004
+- relation: relates_to
+  target: US-0105
+- relation: relates_to
+  target: BUG-0301

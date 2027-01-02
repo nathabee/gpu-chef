@@ -1,0 +1,5 @@
+id: EP-13
+type: epic
+title: BIOS, ACPI & Platform Diagnostics
+initiative: INIT-01
+description: Differentiate firmware, hardware and driver initialization problems.

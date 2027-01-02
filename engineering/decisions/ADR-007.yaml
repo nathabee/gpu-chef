@@ -1,0 +1,7 @@
+id: ADR-007
+type: decision
+title: Separate engine and project data
+status: proposed
+description: The generic generator cannot contain GPUChef-specific IDs or content.
+sources:
+- EV-0008

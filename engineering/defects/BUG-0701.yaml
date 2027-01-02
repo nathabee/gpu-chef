@@ -1,0 +1,13 @@
+id: BUG-0701
+type: defect
+title: Shutdown/reboot instability with Nouveau
+epic: EP-07
+status: in_progress
+classification: observed_anomaly
+description: Original shutdown hang; blacklist workaround reported effective. User reports partial reboot
+  improvement. Full closure not verified.
+sources:
+- EV-0003
+links:
+- relation: relates_to
+  target: US-0703

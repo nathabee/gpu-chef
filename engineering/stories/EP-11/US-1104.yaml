@@ -1,0 +1,11 @@
+id: US-1104
+type: story
+title: Provide SSD partitioning
+epic: EP-11
+status: superseded
+description: Automatic partitioning is an acceptance requirement of US-1103; retain this ID for old references.
+links:
+- relation: superseded_by
+  target: US-1103
+sources:
+- EV-0002

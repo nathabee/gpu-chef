@@ -1,0 +1,6 @@
+id: REQ-1418-01
+type: requirement
+title: Reject invalid project data
+story: US-1418
+description: Reject duplicate IDs, bad references and schema errors.
+status: proposed

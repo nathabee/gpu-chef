@@ -1,0 +1,14 @@
+id: EVT-002
+type: event
+title: Xubuntu installation started
+date: '2026-12-26'
+description: USB-based installation and reboot troubleshooting.
+sources:
+- EV-0001
+links:
+- relation: relates_to
+  target: US-1102
+- relation: relates_to
+  target: US-1103
+- relation: relates_to
+  target: US-1106

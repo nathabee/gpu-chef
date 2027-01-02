@@ -1,0 +1,24 @@
+id: HW-0001
+type: hardware
+title: HP 15-r102ng test laptop
+description: Physical test platform
+facts:
+  product_number: K1H38EA#ABD
+  motherboard: Compal ZS050 LA-A992P Rev. 1.0
+  bios: F.23 (2014-09-19)
+  cpu: Intel Core i3-4005U (2C/4T, 1.70 GHz)
+  ram: 8 GB
+  storage_original: 750 GB HDD
+  storage_current: Acer SA100 480 GB SSD
+  optical_drive: HLDS GU90N (removed)
+  integrated_gpu: Intel HD Graphics 4400
+  discrete_gpu: NVIDIA GeForce 820M / GF117M, 1024 MiB
+  gpu_pci_id: 10de:1140
+  gpu_subsystem: 103c:2212
+  gpu_pci_address: '0000:09:00.0'
+  ahci_address: 0000:00:1f.2
+  reported_port_mask: '0x1'
+sources:
+- EV-0001
+- EV-0004
+- EV-0007

@@ -1,0 +1,7 @@
+id: TC-0301-03
+type: test_case
+title: Compare clock against reference
+requirements:
+- REQ-0301-02
+procedure: Define independent reference and tolerance before execution.
+expected: Difference falls within the documented tolerance.

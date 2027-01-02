@@ -1,0 +1,12 @@
+id: US-1003
+type: story
+title: Replace DVD drive with HDD caddy
+epic: EP-10
+status: blocked
+description: Replace removed HLDS GU90N slimline SATA DVD drive with a HDD caddy. Blocked by an unavailable
+  second SATA port; root cause unresolved.
+links:
+- relation: blocked_by
+  target: BUG-1201
+- relation: depends_on
+  target: US-1204

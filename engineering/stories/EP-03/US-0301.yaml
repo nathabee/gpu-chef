@@ -1,0 +1,8 @@
+id: US-0301
+type: story
+title: Read actual GPU core frequency
+epic: EP-03
+status: open
+links:
+- relation: relates_to
+  target: BUG-0301

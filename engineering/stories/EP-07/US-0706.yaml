@@ -1,0 +1,8 @@
+id: US-0706
+type: story
+title: Investigate and resolve MMIO faults
+epic: EP-07
+status: open
+links:
+- relation: relates_to
+  target: BUG-0702

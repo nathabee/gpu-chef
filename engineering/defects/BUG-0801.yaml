@@ -1,0 +1,13 @@
+id: BUG-0801
+type: defect
+title: NVIDIA baseline slower than Intel
+epic: EP-08
+status: open
+classification: performance_anomaly
+description: Observed glmark2 scores below Intel; lack of reclocking is a hypothesis, not a proven sole
+  cause.
+sources:
+- EV-0006
+links:
+- relation: relates_to
+  target: US-0802

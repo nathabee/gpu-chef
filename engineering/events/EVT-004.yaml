@@ -1,0 +1,12 @@
+id: EVT-004
+type: event
+title: SSD replacement completed around 27–28 December
+date: '2026-12-28'
+description: New Acer SSD installed; performance comparison remains separate.
+sources:
+- EV-0001
+links:
+- relation: relates_to
+  target: US-1002
+- relation: relates_to
+  target: US-1005

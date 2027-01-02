@@ -1,0 +1,9 @@
+id: SP-1205
+type: investigation
+title: Check caddy compatibility and power
+epic: EP-12
+status: open
+description: Isolate mechanical, electrical and controller variables.
+links:
+- relation: relates_to
+  target: BUG-1202

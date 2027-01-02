@@ -1,0 +1,5 @@
+id: US-1303
+type: story
+title: Investigate ACPI errors
+epic: EP-13
+status: open

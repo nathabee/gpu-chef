@@ -1,0 +1,7 @@
+id: US-0106
+type: story
+title: Compile Nouveau separately
+epic: EP-01
+status: in_progress
+description: Compile stock Nouveau separately against the existing Build 004 ABI before applying isolated
+  patches. Compilation issues remain under investigation.

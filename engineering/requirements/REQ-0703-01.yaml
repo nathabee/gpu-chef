@@ -1,0 +1,6 @@
+id: REQ-0703-01
+type: requirement
+title: Shutdown completes without forced power-off
+story: US-0703
+description: Shutdown succeeds with specified GPU configuration and build.
+status: proposed

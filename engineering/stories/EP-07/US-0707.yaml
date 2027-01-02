@@ -1,0 +1,5 @@
+id: US-0707
+type: story
+title: Validate suspend and resume
+epic: EP-07
+status: open

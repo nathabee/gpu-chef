@@ -1,0 +1,5 @@
+id: US-0406
+type: story
+title: Recover safely from clock transition failures
+epic: EP-04
+status: planned

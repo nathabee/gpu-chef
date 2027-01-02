@@ -1,0 +1,8 @@
+id: US-1207
+type: story
+title: Validate both drives under load
+epic: EP-12
+status: planned
+links:
+- relation: depends_on
+  target: US-1206

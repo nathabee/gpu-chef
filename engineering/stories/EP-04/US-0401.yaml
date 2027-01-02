@@ -1,0 +1,5 @@
+id: US-0401
+type: story
+title: Identify supported core clock states
+epic: EP-04
+status: open

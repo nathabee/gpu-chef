@@ -1,0 +1,6 @@
+id: REQ-0802-01
+type: requirement
+title: Record NVIDIA baseline
+story: US-0802
+description: Record renderer, glmark2 version, resolution, gpu-manager setting and scores.
+status: proposed
