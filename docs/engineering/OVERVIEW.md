@@ -14,9 +14,9 @@ Data as of: 2027-01-02. Work status is distinct from verified acceptance.
 | --- | --- |
 | blocked | 4 |
 | done | 23 |
-| in_progress | 33 |
+| in_progress | 35 |
 | open | 13 |
-| planned | 38 |
+| planned | 36 |
 | superseded | 1 |
 | Total | 112 |
 
@@ -121,9 +121,9 @@ Derived work status: **in progress**
 | [US-0202](records/US-0202.md) | Disassemble proprietary kernel binary | in_progress |
 | [US-0203](records/US-0203.md) | Reconstruct function call graph | planned |
 | [US-0204](records/US-0204.md) | Identify register accesses | in_progress |
-| [US-0205](records/US-0205.md) | Reconstruct internal data structures | planned |
+| [US-0205](records/US-0205.md) | Reconstruct internal data structures | in_progress |
 | [US-0206](records/US-0206.md) | Identify clock and power-management functions | in_progress |
-| [US-0207](records/US-0207.md) | Compare NVIDIA and Nouveau implementations | planned |
+| [US-0207](records/US-0207.md) | Compare NVIDIA and Nouveau implementations | in_progress |
 | [US-0208](records/US-0208.md) | Document findings with evidence | in_progress |
 
 #### [EP-03](records/EP-03.md) – GPU Diagnostics
